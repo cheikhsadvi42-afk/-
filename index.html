@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Sales Book</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f7a55"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1d2420;--mu:#6b756e;--ac:#0f7a55;--ac2:#e3f3ec;--bd:#e3e0d8;--rd:#c0392b;--bl:#2563eb}
+@media (prefers-color-scheme:dark){:root{--bg:#121614;--card:#1c221f;--tx:#eef2ef;--mu:#98a39c;--ac:#34c58f;--ac2:#1e3a2f;--bd:#2c3530;--rd:#ff7b6b;--bl:#7aa5ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:env(safe-area-inset-top) 0 84px}
+header{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:18px;margin:0}.sub{color:var(--mu);font-size:13px}
+main{padding:8px 14px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.prod{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 8px;text-align:center;color:var(--tx);font:inherit;cursor:pointer;position:relative}
+.prod:active{background:var(--ac2)}.prod b{display:block}.prod span{color:var(--mu);font-size:13px}
+.prod i{position:absolute;top:6px;inset-inline-start:6px;background:var(--ac);color:#fff;border-radius:99px;min-width:22px;height:22px;font-style:normal;font-size:13px;line-height:22px}
+button,input,select{font:inherit;color:inherit}
+input,select{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);margin-top:6px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:13px;width:100%;font-weight:700;cursor:pointer;margin-top:10px}
+.btn.g{background:var(--ac2);color:var(--ac)}
+.sm{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:4px 10px;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.seg{display:flex;gap:6px;margin:8px 0}
+.seg button{flex:1;padding:10px 4px;border:1px solid var(--bd);background:var(--bg);border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tot{font-size:22px;font-weight:800}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.kpi small{color:var(--mu);display:block}.kpi b{font-size:21px}
+.pos{color:var(--ac)}.neg{color:var(--rd)}.bk{color:var(--bl)}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--ac2);color:var(--ac)}
+.tag.bank{background:rgba(37,99,235,.12);color:var(--bl)}.tag.debt{background:rgba(192,57,43,.12);color:var(--rd)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:10px 0;color:var(--mu);cursor:pointer;font-size:12px}
+nav button.on{color:var(--ac);font-weight:700}nav button em{display:block;font-style:normal;font-size:20px}
+.empty{text-align:center;color:var(--mu);padding:24px}
+.lang{width:auto;margin:0;padding:6px 8px}
+.logo{max-height:64px;max-width:160px;display:block;margin:8px auto}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:99;max-width:90%}
+#inv{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);overflow:auto;padding:16px;z-index:50}
+.sheet{background:#fff;color:#111;max-width:420px;margin:auto;border-radius:12px;padding:18px}
+.sheet h2{text-align:center;margin:0}.sheet .sub{color:#555;text-align:center}
+.sheet table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.sheet td,.sheet th{padding:6px 4px;border-bottom:1px solid #ddd;text-align:start}
+.sheet .c{text-align:center;color:#555}
+@media print{body>*:not(#inv){display:none!important}#inv{position:static;background:none;padding:0;display:block}.noprint{display:none}.sheet{max-width:none}}
+.net{font-size:12px;color:var(--mu)}.net.w{color:var(--rd)}
+</style>
+</head>
+<body>
+<header><div><h1 id="ttl"></h1><div class="sub" id="date"></div></div><div style="text-align:end"><div class="tot pos" id="hdrTot"></div><div class="net" id="net"></div><select class="lang" id="lg" onchange="setLang(this.value)"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="inv"></div>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== 1) PASTE YOUR SUPABASE VALUES HERE (Project Settings > API) ===== */
+const SUPABASE_URL='https://vwqcskkbmvkwzqbsextv.supabase.co';
+const SUPABASE_KEY='sb_publishable_YI2NOVEC9lUd8QyXSaXW8w_8fkW6cTw';
+/* ======================================================================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T={
+ar:{app:'دفتر المبيعات',sell:'بيع',log:'السجل',rep:'التقارير',prod:'المتجر',today:'اليوم',week:'أسبوع',month:'شهر',all:'الكل',sales:'المبيعات',profit:'صافي الربح',ops:'عدد العمليات',margin:'هامش الربح',pay:'طرق الدفع',cash:'نقدي',bank:'تحويل',debt:'آجل',debtPaid:'آجل مسدد',transfers:'التحويلات البنكية',unpaid:'ديون غير مسددة',settle:'تم السداد',top:'الأكثر مبيعاً',addP:'إضافة منتج',pname:'اسم المنتج',sp:'سعر البيع',cp:'سعر التكلفة (لحساب الربح)',add:'إضافة',cur:'العملة',ok:'تأكيد؟',cancel:'إلغاء',total:'الإجمالي',payer:'رقم جوال المحوِّل',client:'اسم أو رقم العميل',ref:'رقم العملية (اختياري)',confirm:'تأكيد البيع ✓',noSales:'لا توجد مبيعات اليوم بعد',noProd:'أضف منتجاتك من تبويب المتجر',sale:'بيع',cost:'تكلفة',login:'دخول',signup:'إنشاء حساب',email:'البريد الإلكتروني',pw:'كلمة المرور (6 أحرف على الأقل)',authBad:'أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف',checkMail:'أرسلنا رابط تأكيد إلى بريدك. أكّده ثم سجّل الدخول.',logout:'تسجيل الخروج',shop:'بيانات المتجر',shopName:'اسم المتجر',logo:'الشعار (اختياري)',rm:'حذف الشعار',create:'إنشاء المتجر',welcome:'أهلاً! أنشئ متجرك',invoice:'فاتورة',cust:'العميل',item:'المنتج',qty:'الكمية',thanks:'شكراً لتعاملكم معنا',print:'طباعة',wa:'واتساب',close:'إغلاق',payBy:'الدفع',load:'جارٍ التحميل…',offline:'بدون إنترنت',pending:'بانتظار المزامنة',needNet:'هذا الإجراء يحتاج إنترنت',cfg:'ضع رابط Supabase والمفتاح في أعلى ملف index.html'},
+fr:{app:'Cahier de ventes',sell:'Vendre',log:'Journal',rep:'Rapports',prod:'Boutique',today:'Aujourd’hui',week:'Semaine',month:'Mois',all:'Tout',sales:'Ventes',profit:'Bénéfice net',ops:'Opérations',margin:'Marge',pay:'Modes de paiement',cash:'Espèces',bank:'Virement',debt:'Crédit',debtPaid:'Crédit réglé',transfers:'Virements bancaires',unpaid:'Crédits impayés',settle:'Réglé',top:'Les plus vendus',addP:'Ajouter un produit',pname:'Nom du produit',sp:'Prix de vente',cp:'Prix de revient (pour le bénéfice)',add:'Ajouter',cur:'Devise',ok:'Confirmer ?',cancel:'Annuler',total:'Total',payer:'Téléphone de l’expéditeur',client:'Nom ou numéro du client',ref:'N° de l’opération (facultatif)',confirm:'Valider la vente ✓',noSales:'Aucune vente aujourd’hui',noProd:'Ajoutez vos produits dans l’onglet Boutique',sale:'vente',cost:'revient',login:'Connexion',signup:'Créer un compte',email:'E-mail',pw:'Mot de passe (6 caractères min.)',authBad:'Entrez un e-mail valide et un mot de passe de 6 caractères',checkMail:'Un lien de confirmation a été envoyé. Confirmez puis connectez-vous.',logout:'Déconnexion',shop:'Infos de la boutique',shopName:'Nom de la boutique',logo:'Logo (facultatif)',rm:'Supprimer le logo',create:'Créer la boutique',welcome:'Bienvenue ! Créez votre boutique',invoice:'Facture',cust:'Client',item:'Produit',qty:'Qté',thanks:'Merci de votre confiance',print:'Imprimer',wa:'WhatsApp',close:'Fermer',payBy:'Paiement',load:'Chargement…',offline:'Hors ligne',pending:'en attente de synchro',needNet:'Cette action nécessite Internet',cfg:'Ajoutez l’URL et la clé Supabase en haut de index.html'},
+en:{app:'Sales Book',sell:'Sell',log:'Log',rep:'Reports',prod:'Shop',today:'Today',week:'Week',month:'Month',all:'All',sales:'Sales',profit:'Net profit',ops:'Transactions',margin:'Margin',pay:'Payment methods',cash:'Cash',bank:'Transfer',debt:'Credit',debtPaid:'Credit settled',transfers:'Bank transfers',unpaid:'Unpaid credit',settle:'Settled',top:'Top sellers',addP:'Add product',pname:'Product name',sp:'Selling price',cp:'Cost price (to compute profit)',add:'Add',cur:'Currency',ok:'Confirm?',cancel:'Cancel',total:'Total',payer:'Sender phone number',client:'Customer name or number',ref:'Transaction no. (optional)',confirm:'Confirm sale ✓',noSales:'No sales today yet',noProd:'Add your products in the Shop tab',sale:'sale',cost:'cost',login:'Log in',signup:'Sign up',email:'Email',pw:'Password (min. 6 characters)',authBad:'Enter a valid email and a password of 6+ characters',checkMail:'We sent a confirmation link to your email. Confirm, then log in.',logout:'Log out',shop:'Shop details',shopName:'Shop name',logo:'Logo (optional)',rm:'Remove logo',create:'Create shop',welcome:'Welcome! Create your shop',invoice:'Invoice',cust:'Customer',item:'Item',qty:'Qty',thanks:'Thank you for your business',print:'Print',wa:'WhatsApp',close:'Close',payBy:'Payment',load:'Loading…',offline:'Offline',pending:'waiting to sync',needNet:'This action needs internet',cfg:'Put your Supabase URL and key at the top of index.html'}};
+const CUR={MRU:'MRU',USD:'$',XOF:'FCFA',EUR:'€'};
+const LOC={ar:'ar-u-nu-latn',fr:'fr',en:'en'};
+const cfgOk=!SUPABASE_URL.startsWith('PASTE');
+const sb=cfgOk?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let S={shop:null,products:[],sales:[],lang:'ar'};
+try{S.lang=localStorage.getItem('lang')||'ar'}catch(e){}
+if(!T[S.lang])S.lang='ar';
+let view='load',tab='sell',cart={},method='cash',period='today',confirmDel=null,inv=null,logoTmp=null,busy=false;
+const t=k=>T[S.lang][k];
+const cur=()=>S.shop?S.shop.currency:'MRU';
+const money=n=>(Math.round(n*100)/100).toLocaleString(LOC[S.lang])+' '+CUR[cur()];
+const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const inPeriod=x=>period=='all'||x>=({today:dayStart(),week:dayStart()-6*864e5,month:dayStart()-29*864e5})[period];
+const mapP=r=>({id:r.id,n:r.name,p:+r.price,c:+r.cost});
+const mapS=r=>({id:r.id,t:new Date(r.created_at).getTime(),no:r.no,items:r.items,total:+r.total,cost:+r.cost,m:r.method,ph:r.phone||'',ref:r.ref||'',paid:r.paid});
+const safeLogo=l=>l&&String(l).startsWith('data:image/')?l:'';
+const cartItems=()=>Object.entries(cart).map(([id,q])=>{const p=S.products.find(x=>x.id==id);return{id:p.id,n:p.n,q,p:p.p,c:p.c}});
+const cartTotal=()=>cartItems().reduce((a,i)=>a+i.p*i.q,0);
+const nextNo=()=>S.sales.reduce((a,s)=>Math.max(a,s.no||0),0)+1;
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3500)}
+function setLang(l){S.lang=l;try{localStorage.setItem('lang',l)}catch(e){}render()}
+function pickLogo(inp,cb){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/png'))};im.src=r.result};r.readAsDataURL(f)}
+
+/* ---------- offline cache & queue ---------- */
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let queue=lsGet('queue',[]);
+const isNet=m=>!navigator.onLine||/fetch|network|load failed/i.test(m||'');
+function cacheSave(){lsSet('cache',{shop:S.shop,products:S.products,sales:S.sales.slice(0,500)})}
+function cacheLoad(){const c=lsGet('cache',null);if(!c||!c.shop)return false;S.shop=c.shop;S.products=c.products;S.sales=c.sales;return true}
+function netBadge(){const n=$('#net');if(!n)return;const q=queue.length;n.className='net'+(navigator.onLine?'':' w');n.textContent=(navigator.onLine?'':'⚠ '+t('offline')+' ')+(q?'⏳ '+q+' '+t('pending'):'')}
+async function sync(){
+ if(!sb||!queue.length||!navigator.onLine||sync.on)return;sync.on=true;
+ while(queue.length){
+  const {error}=await sb.from('sales').upsert(queue[0].row);
+  if(error){if(!isNet(error.message))toast(error.message);break}
+  const id=queue[0].row.id;queue.shift();lsSet('queue',queue);
+  const s=S.sales.find(x=>x.id==id);if(s)s.pending=false;
+ }
+ sync.on=false;render();
+}
+async function logout(){if(queue.length)return toast(t('pending')+': '+queue.length);await sb.auth.signOut();lsSet('cache',null)}
+window.addEventListener('online',()=>{sync();render()});window.addEventListener('offline',render);
+
+/* ---------- auth & boot ---------- */
+async function init(){
+ if(!cfgOk){view='cfg';render();return}
+ if(!navigator.onLine&&cacheLoad()){view='app';render()}
+ else{let ses=null;try{ses=(await sb.auth.getSession()).data.session}catch(e){}
+ if(ses)boot();else{view='auth';render()}}
+ sb.auth.onAuthStateChange((ev)=>{
+  if(ev=='SIGNED_IN'&&view=='auth')boot();
+  if(ev=='SIGNED_OUT'){S.shop=null;S.products=[];S.sales=[];view='auth';render()}
+ });
+}
+async function auth(kind){
+ const email=$('#em').value.trim(),password=$('#pw').value;
+ if(!email||password.length<6)return toast(t('authBad'));
+ const r=kind=='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});
+ if(r.error)return toast(r.error.message);
+ if(kind=='up'&&!r.data.session)toast(t('checkMail'));
+}
+async function boot(){
+ view='load';render();
+ if(!navigator.onLine&&cacheLoad()){view='app';render();return}
+ const {data:sh,error}=await sb.from('shops').select('*').limit(1).maybeSingle();
+ if(error){if(isNet(error.message)&&cacheLoad()){view='app';render();return}toast(error.message);view='auth';render();return}
+ if(!sh){view='setup';render();return}
+ S.shop=sh;
+ const [p,s]=await Promise.all([sb.from('products').select('*').order('name'),sb.from('sales').select('*').order('created_at',{ascending:false}).limit(2000)]);
+ if(p.error||s.error){const m=(p.error||s.error).message;if(isNet(m)&&cacheLoad()){view='app';render();return}toast(m)}
+ S.products=(p.data||[]).map(mapP);S.sales=(s.data||[]).map(mapS);
+ queue.forEach(q=>{if(!S.sales.find(x=>x.id==q.row.id))S.sales.unshift(Object.assign(mapS(q.row),{pending:true}))});
+ view='app';render();sync();
+}
+async function mkShop(){
+ if(!navigator.onLine)return toast(t('needNet'));
+ const name=$('#sn').value.trim();if(!name)return;
+ const {data,error}=await sb.from('shops').insert({name,logo:logoTmp,currency:$('#sc').value}).select().single();
+ if(error)return toast(error.message);
+ logoTmp=null;boot();
+}
+async function upShop(patch){
+ if(!navigator.onLine)return toast(t('needNet'));
+ const {error}=await sb.from('shops').update(patch).eq('id',S.shop.id);
+ if(error)return toast(error.message);
+ Object.assign(S.shop,patch);render();
+}
+
+/* ---------- render ---------- */
+function render(){
+ const d=document.documentElement;d.lang=S.lang;d.dir=S.lang=='ar'?'rtl':'ltr';
+ document.title=S.shop?S.shop.name:t('app');
+ $('#ttl').textContent='🧾 '+(S.shop?S.shop.name:t('app'));$('#lg').value=S.lang;
+ $('#date').textContent=new Date().toLocaleDateString(LOC[S.lang],{weekday:'long',day:'numeric',month:'long'});
+ const app=view=='app';
+ $('#hdrTot').textContent=app?money(S.sales.filter(s=>s.t>=dayStart()).reduce((a,s)=>a+s.total,0)):'';
+ $('#nav').style.display=app?'flex':'none';
+ $('#nav').innerHTML=app?[['sell','🛒'],['log','📋'],['rep','📊'],['prod','🏪']].map(([k,i])=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';render()"><em>${i}</em>${t(k)}</button>`).join(''):'';
+ $('#app').innerHTML=({load:()=>`<div class="empty">${t('load')}</div>`,cfg:()=>`<div class="empty">${t('cfg')}</div>`,auth:authV,setup:setupV,app:()=>({sell,log,rep,prod})[tab]()})[view]();
+ $('#inv').innerHTML=inv?invoice():'';$('#inv').style.display=inv?'block':'none';
+ netBadge();if(view=='app')cacheSave();
+}
+function authV(){return `<div class="card"><input id="em" type="email" dir="ltr" autocomplete="email" placeholder="${t('email')}"><input id="pw" type="password" dir="ltr" autocomplete="current-password" placeholder="${t('pw')}"><button class="btn" onclick="auth('in')">${t('login')}</button><button class="btn g" onclick="auth('up')">${t('signup')}</button></div>`}
+function curOpts(sel){return Object.keys(CUR).map(k=>`<option value="${k}" ${sel==k?'selected':''}>${k=='XOF'?'XOF · FCFA':k}</option>`).join('')}
+function setupV(){return `<div class="card"><b>${t('welcome')}</b><input id="sn" dir="auto" placeholder="${t('shopName')}"><select id="sc">${curOpts('MRU')}</select><div class="sub" style="margin-top:10px">${t('logo')}</div><input type="file" accept="image/*" onchange="pickLogo(this,d=>{logoTmp=d;$('#lp').src=d;$('#lp').hidden=false})"><img id="lp" class="logo" hidden><button class="btn" onclick="mkShop()">${t('create')}</button></div>`}
+
+function sell(){
+ const items=cartItems(),tot=cartTotal();
+ let h=S.products.length?'<div class="grid">'+S.products.map(p=>`<button class="prod" onclick="add('${p.id}')">${cart[p.id]?`<i>${cart[p.id]}</i>`:''}<b>${esc(p.n)}</b><span>${money(p.p)}</span></button>`).join('')+'</div>':`<div class="empty">${t('noProd')}</div>`;
+ if(items.length)h+=`<div class="card" style="margin-top:12px">`+items.map(i=>`<div class="row"><span>${esc(i.n)}</span><span><button class="sm" onclick="chg('${i.id}',-1)">−</button> <b>${i.q}</b> <button class="sm" onclick="chg('${i.id}',1)">+</button></span><b>${money(i.p*i.q)}</b></div>`).join('')+
+  `<div class="row"><span>${t('total')}</span><span class="tot">${money(tot)}</span></div>
+  <div class="seg">${[['cash','💵'],['bank','🏦'],['debt','📒']].map(([k,i])=>`<button class="${method==k?'on':''}" onclick="method='${k}';render()">${i} ${t(k)}</button>`).join('')}</div>
+  ${method!='cash'?`<input id="ph" dir="auto" inputmode="tel" placeholder="${method=='bank'?t('payer'):t('client')}">`:''}
+  ${method=='bank'?`<input id="ref" dir="auto" placeholder="${t('ref')}">`:''}
+  <button class="btn" onclick="done()">${t('confirm')}</button><button class="btn g" onclick="cart={};render()">${t('cancel')}</button></div>`;
+ return h;
+}
+function add(id){cart[id]=(cart[id]||0)+1;render()}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render()}
+async function done(){
+ const items=cartItems();if(!items.length||busy)return;
+ const ph=($('#ph')||{}).value||'',ref=($('#ref')||{}).value||'';
+ if(method!='cash'&&!ph.trim()){$('#ph').style.borderColor='var(--rd)';$('#ph').focus();return}
+ busy=true;
+ const row={id:crypto.randomUUID(),shop_id:S.shop.id,no:nextNo(),items,total:cartTotal(),cost:items.reduce((a,i)=>a+i.c*i.q,0),method,phone:ph.trim(),ref:ref.trim(),paid:method!='debt',created_at:new Date().toISOString()};
+ const s=Object.assign(mapS(row),{pending:true});
+ S.sales.unshift(s);queue.push({row});lsSet('queue',queue);
+ busy=false;cart={};method='cash';inv=s;render();sync();
+}
+
+function log(){
+ const l=S.sales.filter(s=>s.t>=dayStart());
+ if(!l.length)return `<div class="empty">${t('noSales')}</div>`;
+ return '<div class="card">'+l.map(s=>`<div class="row"><div><b>${money(s.total)}</b> <span class="tag ${s.m}">${s.m=='debt'&&s.paid?t('debtPaid'):t(s.m)}</span>${s.pending?' ⏳':''}<div class="sub">#${s.no} · ${new Date(s.t).toLocaleTimeString(LOC[S.lang],{hour:'2-digit',minute:'2-digit'})} · ${s.items.map(i=>esc(i.n)+'×'+i.q).join(', ')}${s.ph?' · '+esc(s.ph):''}</div></div><span><button class="sm" onclick="showInv('${s.id}')">🧾</button> <button class="sm ${confirmDel==s.id?'neg':''}" onclick="del('${s.id}')">${confirmDel==s.id?t('ok'):'🗑'}</button></span></div>`).join('')+'</div>';
+}
+function showInv(id){inv=S.sales.find(s=>s.id==id);render()}
+async function del(id){
+ if(!navigator.onLine||S.sales.find(x=>x.id==id&&x.pending))return toast(t(navigator.onLine?'pending':'needNet'));
+ if(confirmDel!=id){confirmDel=id;render();return}
+ const {error}=await sb.from('sales').delete().eq('id',id);confirmDel=null;
+ if(error)toast(error.message);else S.sales=S.sales.filter(s=>s.id!=id);render();
+}
+
+function rep(){
+ const l=S.sales.filter(s=>inPeriod(s.t));
+ const sum=f=>l.reduce((a,s)=>a+f(s),0),sales=sum(s=>s.total),cost=sum(s=>s.cost);
+ const by=m=>l.filter(s=>s.m==m).reduce((a,s)=>a+s.total,0);
+ const top={};l.forEach(s=>s.items.forEach(i=>{top[i.n]=(top[i.n]||0)+i.q}));
+ const tp=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const banks=l.filter(s=>s.m=='bank'),debts=S.sales.filter(s=>s.m=='debt'&&!s.paid);
+ const dt=x=>new Date(x).toLocaleDateString(LOC[S.lang]);
+ return `<div class="seg">${['today','week','month','all'].map(k=>`<button class="${period==k?'on':''}" onclick="period='${k}';render()">${t(k)}</button>`).join('')}</div>
+ <div class="kpi"><div><small>${t('sales')}</small><b>${money(sales)}</b></div><div><small>${t('profit')}</small><b class="${sales-cost>=0?'pos':'neg'}">${money(sales-cost)}</b></div><div><small>${t('ops')}</small><b>${l.length}</b></div><div><small>${t('margin')}</small><b>${sales?Math.round((sales-cost)/sales*100):0}%</b></div></div>
+ <div class="card"><b>${t('pay')}</b><div class="row"><span>💵 ${t('cash')}</span><b>${money(by('cash'))}</b></div><div class="row"><span>🏦 ${t('bank')}</span><b class="bk">${money(by('bank'))}</b></div><div class="row"><span>📒 ${t('debt')}</span><b>${money(by('debt'))}</b></div></div>
+ ${banks.length?`<div class="card"><b>${t('transfers')}</b>`+banks.map(s=>`<div class="row"><span dir="auto">${esc(s.ph)}<div class="sub">${dt(s.t)}${s.ref?' · #'+esc(s.ref):''}</div></span><b>${money(s.total)}</b></div>`).join('')+'</div>':''}
+ ${debts.length?`<div class="card"><b>${t('unpaid')}: <span class="neg">${money(debts.reduce((a,s)=>a+s.total,0))}</span></b>`+debts.map(s=>`<div class="row"><span dir="auto">${esc(s.ph)}<div class="sub">${dt(s.t)}</div></span><span><b>${money(s.total)}</b> <button class="sm" onclick="pay('${s.id}')">${t('settle')}</button></span></div>`).join('')+'</div>':''}
+ ${tp.length?`<div class="card"><b>${t('top')}</b>`+tp.map(([n,q])=>`<div class="row"><span>${esc(n)}</span><b>${q}</b></div>`).join('')+'</div>':''}`;
+}
+async function pay(id){
+ if(!navigator.onLine||S.sales.find(x=>x.id==id&&x.pending))return toast(t(navigator.onLine?'pending':'needNet'));
+ const {error}=await sb.from('sales').update({paid:true}).eq('id',id);
+ if(error)return toast(error.message);
+ S.sales.find(x=>x.id==id).paid=true;render();
+}
+
+function prod(){
+ const lg=safeLogo(S.shop.logo);
+ return `<div class="card"><b>${t('shop')}</b><input dir="auto" value="${esc(S.shop.name)}" placeholder="${t('shopName')}" onchange="upShop({name:this.value.trim()||S.shop.name})">
+ ${lg?`<img class="logo" src="${lg}"><button class="sm" onclick="upShop({logo:null})">${t('rm')}</button>`:''}
+ <div class="sub" style="margin-top:8px">${t('logo')}</div><input type="file" accept="image/*" onchange="pickLogo(this,d=>upShop({logo:d}))">
+ <div class="sub" style="margin-top:8px">${t('cur')}</div><select onchange="upShop({currency:this.value})">${curOpts(cur())}</select></div>
+ <div class="card"><b>${t('addP')}</b><input id="pn" dir="auto" placeholder="${t('pname')}"><input id="pp" type="number" inputmode="decimal" placeholder="${t('sp')}"><input id="pc" type="number" inputmode="decimal" placeholder="${t('cp')}"><button class="btn" onclick="addP()">${t('add')}</button></div>
+ <div class="card">${S.products.map(p=>`<div class="row"><span>${esc(p.n)}<div class="sub">${t('sale')} ${money(p.p)} · ${t('cost')} ${money(p.c)}</div></span><button class="sm ${confirmDel=='p'+p.id?'neg':''}" onclick="delP('${p.id}')">${confirmDel=='p'+p.id?t('ok'):'🗑'}</button></div>`).join('')}</div>
+ <button class="btn g" onclick="logout()">${t('logout')}</button>`;
+}
+async function addP(){
+ if(!navigator.onLine)return toast(t('needNet'));
+ const name=$('#pn').value.trim(),price=parseFloat($('#pp').value),cost=parseFloat($('#pc').value)||0;
+ if(!name||isNaN(price))return;
+ const {data,error}=await sb.from('products').insert({shop_id:S.shop.id,name,price,cost}).select().single();
+ if(error)return toast(error.message);
+ S.products.push(mapP(data));render();
+}
+async function delP(id){
+ if(!navigator.onLine)return toast(t('needNet'));
+ const k='p'+id;if(confirmDel!=k){confirmDel=k;render();return}
+ const {error}=await sb.from('products').delete().eq('id',id);confirmDel=null;
+ if(error)toast(error.message);else{S.products=S.products.filter(p=>p.id!=id);delete cart[id]}render();
+}
+
+/* ---------- invoice ---------- */
+function invoice(){
+ const s=inv,sh=S.shop,lg=safeLogo(sh.logo);
+ return `<div class="sheet">${lg?`<img class="logo" src="${lg}">`:''}<h2>${esc(sh.name)}</h2>
+ <div class="sub">${t('invoice')} N° ${s.no} · ${new Date(s.t).toLocaleString(LOC[S.lang])}</div>
+ ${s.ph?`<div class="sub" dir="auto">${t('cust')}: ${esc(s.ph)}</div>`:''}
+ <table><tr><th>${t('item')}</th><th>${t('qty')}</th><th>${t('total')}</th></tr>${s.items.map(i=>`<tr><td>${esc(i.n)}</td><td>${i.q} × ${money(i.p)}</td><td>${money(i.p*i.q)}</td></tr>`).join('')}</table>
+ <div class="row"><b>${t('total')}</b><span class="tot">${money(s.total)}</span></div>
+ <div class="sub">${t('payBy')}: ${s.m=='debt'&&s.paid?t('debtPaid'):t(s.m)}</div><p class="c">${t('thanks')}</p>
+ <div class="noprint"><button class="btn" onclick="window.print()">🖨 ${t('print')}</button><button class="btn g" onclick="shareInv()">💬 ${t('wa')}</button><button class="btn g" onclick="inv=null;render()">${t('close')}</button></div></div>`;
+}
+function shareInv(){
+ const s=inv,L=[S.shop.name,`${t('invoice')} N° ${s.no} - ${new Date(s.t).toLocaleDateString(LOC[S.lang])}`,...s.items.map(i=>`• ${i.n} ×${i.q} = ${money(i.p*i.q)}`),`${t('total')}: ${money(s.total)}`,t('thanks')];
+ window.open('https://wa.me/?text='+encodeURIComponent(L.join('\n')),'_blank');
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+init();
+</script>
+</body>
+</html>

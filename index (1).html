@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Sales Book</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f8f64"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Sales Book"><meta name="application-name" content="Sales Book"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--tx:#0f1b16;--mu:#6a7a72;--ac:#0f8f64;--ac2:#e4f5ee;--bd:#e5ebe8;--rd:#d64545;--bl:#2f6fed;--am:#e0a21b;--gl:rgba(255,255,255,.74);--sh:0 1px 2px rgba(16,40,30,.05),0 8px 24px rgba(16,40,30,.07)}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1210;--card:#151d19;--tx:#eaf2ee;--mu:#8ea198;--ac:#2fd49b;--ac2:#12372b;--bd:#223029;--rd:#ff7a7a;--bl:#7aa5ff;--am:#f0b93a;--gl:rgba(12,18,16,.74);--sh:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 'Inter','IBM Plex Sans Arabic',system-ui,sans-serif;font-variant-numeric:tabular-nums;padding-bottom:100px}
+.glass{background:var(--gl);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+header{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#0a5a42,#19c08a);color:#fff;display:grid;place-items:center;flex:none;overflow:hidden}
+.mark img{width:100%;height:100%;object-fit:cover}
+h1{font-size:17px;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--mu);font-size:12.5px}
+.net{color:var(--mu)}.net.w{color:var(--rd)}
+.langb{display:flex;align-items:center;gap:5px;padding:0 11px;height:34px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--mu);flex:none}
+.langb select{border:0;background:transparent;margin:0;padding:0;width:auto;font-size:13px;font-weight:600;color:var(--tx);appearance:none;-webkit-appearance:none;outline:0}
+.gbar{display:none;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;background:var(--ac2);color:var(--ac);font-size:13px;font-weight:600}
+.gbar button{border:0;background:var(--ac);color:#fff;border-radius:99px;padding:5px 14px;font-weight:600;cursor:pointer}
+main{padding:14px;max-width:640px;margin:auto}
+.pg{animation:pg .3s ease both}@keyframes pg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.strip{display:flex;justify-content:space-between;align-items:center;margin:0 2px 12px;color:var(--mu)}.strip b{font-size:20px;color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.prod{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px 8px;text-align:center;color:var(--tx);font:inherit;cursor:pointer;position:relative;box-shadow:var(--sh);transition:transform .12s}
+.prod:active{transform:scale(.96);background:var(--ac2)}.prod b{display:block;font-weight:600}.prod span{color:var(--mu);font-size:13px}
+.prod i{position:absolute;top:8px;inset-inline-start:8px;background:var(--ac);color:#fff;border-radius:99px;min-width:22px;height:22px;font-style:normal;font-size:12px;line-height:22px;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+input,select{width:100%;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);margin-top:8px;outline:0}
+input:focus,select:focus{border-color:var(--ac)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:14px;padding:14px;width:100%;font-weight:600;cursor:pointer;margin-top:10px;display:flex;justify-content:center;align-items:center;gap:8px}
+.btn.g{background:var(--ac2);color:var(--ac)}
+.sm{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;color:var(--mu)}
+.sm.neg{color:var(--rd);border-color:var(--rd)}
+.rb{width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--bg);display:inline-grid;place-items:center;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.gr{flex:1;min-width:0}.act{display:flex;gap:6px}
+.ib{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--ac2);color:var(--ac)}
+.ib.bank{background:rgba(47,111,237,.12);color:var(--bl)}.ib.debt{background:rgba(224,162,27,.16);color:var(--am)}.ib.ex{background:rgba(214,69,69,.1);color:var(--rd)}
+.seg{display:flex;gap:6px;margin:8px 0;padding:4px;background:var(--bg);border:1px solid var(--bd);border-radius:14px}
+.seg button{flex:1;padding:9px 4px;border:0;background:transparent;border-radius:10px;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:6px;font-size:13.5px;color:var(--mu);transition:.2s}
+.seg button.on{background:var(--card);color:var(--ac);font-weight:600;box-shadow:var(--sh)}
+.tot{font-size:22px;font-weight:700}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--ac2);color:var(--ac);font-weight:600}
+.tag.bank{background:rgba(47,111,237,.12);color:var(--bl)}.tag.debt{background:rgba(224,162,27,.16);color:var(--am)}
+.pos{color:var(--ac)}.neg{color:var(--rd)}
+.hero{background:linear-gradient(135deg,#0a5a42 0%,#0f8f64 55%,#19c08a 100%);color:#fff;border-radius:22px;padding:18px;margin-bottom:12px;box-shadow:0 12px 30px rgba(15,143,100,.28);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hl{opacity:.85;font-size:13px}.hv{font-size:34px;font-weight:700;line-height:1.2;margin:4px 0 12px}
+.hb{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}.hb span{background:rgba(255,255,255,.16);border-radius:99px;padding:4px 11px;font-size:12.5px}
+.k2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.k2 div{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;box-shadow:var(--sh)}.k2 small{color:var(--mu);display:block}.k2 b{font-size:18px}
+.pb{margin:10px 0}.r2{display:flex;align-items:center;gap:8px}.r2 .pl2{flex:1;display:flex;align-items:center;gap:6px;color:var(--mu)}.r2 small{color:var(--mu);width:38px;text-align:end}
+.bar{height:7px;border-radius:99px;background:var(--bg);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;transition:width .6s ease}
+.rk{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--ac2);color:var(--ac);flex:none}
+.r1{background:#f6d365;color:#6b4e00}.r2k{background:#d9dee3;color:#3b434a}.r3{background:#e8b48a;color:#5a3414}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 2px}
+.chip{border:1px solid var(--bd);background:var(--bg);border-radius:14px;padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mu)}
+.chip.on{background:var(--ac2);color:var(--ac);border-color:var(--ac);font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);border-top:1px solid var(--bd)}
+nav button{flex:1;border:0;background:none;color:var(--mu);cursor:pointer;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px 0}
+nav .pl{display:grid;place-items:center;width:54px;height:30px;border-radius:99px;transition:.25s}
+nav button.on{color:var(--ac);font-weight:600}nav button.on .pl{background:var(--ac2)}
+.empty{text-align:center;color:var(--mu);padding:28px}
+.logo{max-height:64px;max-width:160px;display:block;margin:8px auto}
+.ic{flex:none}
+.authmark{width:64px;height:64px;margin:6px auto 10px;border-radius:20px;font-size:0}
+#toast{position:fixed;bottom:104px;left:50%;transform:translateX(-50%);background:#1b2420;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:99;max-width:90%;font-size:14px}
+#inv{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);overflow:auto;padding:16px;z-index:50}
+.sheet{background:#fff;color:#111;max-width:420px;margin:auto;border-radius:16px;padding:18px}
+.sheet h2{text-align:center;margin:0}.sheet .sub{color:#555;text-align:center}
+.sheet table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}.sheet td,.sheet th{padding:6px 4px;border-bottom:1px solid #ddd;text-align:start}
+.sheet .c{text-align:center;color:#555}.sheet .row{border-color:#ddd}
+@media print{body>*:not(#inv){display:none!important}#inv{position:static;background:none;padding:0;display:block}.noprint{display:none}.sheet{max-width:none}}
+</style>
+</head>
+<body>
+<header class="glass"><div class="brand"><div class="mark" id="mk"></div><div style="min-width:0"><h1 id="ttl"></h1><div class="sub"><span id="date"></span> <span class="net" id="net"></span></div></div></div><label class="langb"><span id="lgi"></span><select id="lg" onchange="setLang(this.value)"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label></header>
+<div class="gbar" id="gb"></div>
+<main id="app"></main>
+<nav class="glass" id="nav"></nav>
+<div id="inv"></div>
+<div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL='https://vwqcskkbmvkwzqbsextv.supabase.co';
+const SUPABASE_KEY='sb_publishable_YI2NOVEC9lUd8QyXSaXW8w_8fkW6cTw';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>crypto.randomUUID();
+const P={cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 11.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 7H6"/>',list:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/>',store:'<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0 2.5 2.5 0 0 0 5 0"/><path d="M5 11v9h14v-9"/><path d="M10 20v-5h4v5"/>',cash:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',bank:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',print:'<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/>',wa:'<path d="M21 12a8 8 0 0 1-11.7 7L3 21l2-6.1A8 8 0 1 1 21 12z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14a5 5 0 0 1 4.5 5"/>',home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',truck:'<path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',dots:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',out:'<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
+const ic=(n,s=20)=>`<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const CATS=['elec','salary','rent','supplies','transport','other'];
+const CI={elec:'bolt',salary:'users',rent:'home',supplies:'box',transport:'truck',other:'dots'};
+const MI={cash:'cash',bank:'bank',debt:'book'};
+const T={
+ar:{app:'دفتر المبيعات',sell:'بيع',log:'السجل',rep:'التقارير',exp:'المصاريف',prod:'المتجر',today:'اليوم',week:'أسبوع',month:'شهر',all:'الكل',sales:'المبيعات',profit:'صافي الربح',ops:'عملية',margin:'هامش',pay:'طرق الدفع',cash:'نقدي',bank:'تحويل',debt:'آجل',debtPaid:'آجل مسدد',transfers:'التحويلات البنكية',unpaid:'ديون غير مسددة',settle:'تم السداد',top:'الأكثر مبيعاً',addP:'إضافة منتج',pname:'اسم المنتج',sp:'سعر البيع',cp:'سعر التكلفة (لحساب الربح)',add:'إضافة',cur:'العملة',ok:'تأكيد؟',cancel:'إلغاء',total:'الإجمالي',payer:'رقم جوال المحوِّل',client:'اسم أو رقم العميل',ref:'رقم العملية (اختياري)',confirm:'تأكيد البيع',noSales:'لا توجد مبيعات اليوم بعد',noProd:'أضف منتجاتك من تبويب المتجر',sale:'بيع',cost:'تكلفة',login:'دخول',signup:'إنشاء حساب',email:'البريد الإلكتروني',pw:'كلمة المرور (6 أحرف على الأقل)',authBad:'أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف',checkMail:'أرسلنا رابط تأكيد إلى بريدك. أكّده ثم سجّل الدخول.',logout:'تسجيل الخروج',shop:'بيانات المتجر',shopName:'اسم المتجر',logo:'الشعار (اختياري)',rm:'حذف الشعار',create:'إنشاء المتجر',welcome:'أهلاً! أنشئ متجرك',invoice:'فاتورة',cust:'العميل',item:'المنتج',qty:'الكمية',thanks:'شكراً لتعاملكم معنا',print:'طباعة',wa:'واتساب',close:'إغلاق',payBy:'الدفع',load:'جارٍ التحميل…',cfg:'ضع رابط Supabase والمفتاح في أعلى الملف',offline:'بدون إنترنت',pending:'بانتظار المزامنة',needNet:'هذا الإجراء يحتاج إنترنت',addExp:'تسجيل مصروف',amount:'المبلغ',note:'ملاحظة (اختياري)',expTotal:'إجمالي المصاريف',noExp:'لا توجد مصاريف في هذه الفترة',gross:'ربح المبيعات',expenses:'المصاريف',guest:'تجربة التطبيق بدون حساب',guestMsg:'وضع التجربة: لا تُحفظ البيانات',signin:'سجّل الآن',c_elec:'كهرباء',c_salary:'رواتب العمال',c_rent:'إيجار',c_supplies:'مواد ومستلزمات',c_transport:'نقل',c_other:'أخرى',demoShop:'متجر تجريبي',or:'أو',forgot:'نسيت كلمة المرور؟',resetSent:'أرسلنا رابط استعادة كلمة المرور إلى بريدك',needEmail:'اكتب بريدك أولاً',newPw:'كلمة المرور الجديدة (6 أحرف على الأقل)',savePw:'حفظ كلمة المرور',pwDone:'تم تغيير كلمة المرور',install:'ثبّت التطبيق على هاتفك',installBtn:'تثبيت',installAnd:'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» (Install app) وليس «إضافة إلى الشاشة الرئيسية». يفضّل Chrome.',installIos:'في Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».',syncFail:'لم تُزامَن',retry:'إعادة المحاولة',discard:'تجاهل'},
+fr:{app:'Cahier de ventes',sell:'Vendre',log:'Journal',rep:'Rapports',exp:'Dépenses',prod:'Boutique',today:'Aujourd’hui',week:'Semaine',month:'Mois',all:'Tout',sales:'Ventes',profit:'Bénéfice net',ops:'opér.',margin:'Marge',pay:'Modes de paiement',cash:'Espèces',bank:'Virement',debt:'Crédit',debtPaid:'Crédit réglé',transfers:'Virements bancaires',unpaid:'Crédits impayés',settle:'Réglé',top:'Les plus vendus',addP:'Ajouter un produit',pname:'Nom du produit',sp:'Prix de vente',cp:'Prix de revient (pour le bénéfice)',add:'Ajouter',cur:'Devise',ok:'Confirmer ?',cancel:'Annuler',total:'Total',payer:'Téléphone de l’expéditeur',client:'Nom ou numéro du client',ref:'N° de l’opération (facultatif)',confirm:'Valider la vente',noSales:'Aucune vente aujourd’hui',noProd:'Ajoutez vos produits dans l’onglet Boutique',sale:'vente',cost:'revient',login:'Connexion',signup:'Créer un compte',email:'E-mail',pw:'Mot de passe (6 caractères min.)',authBad:'Entrez un e-mail valide et un mot de passe de 6 caractères',checkMail:'Un lien de confirmation a été envoyé. Confirmez puis connectez-vous.',logout:'Déconnexion',shop:'Infos de la boutique',shopName:'Nom de la boutique',logo:'Logo (facultatif)',rm:'Supprimer le logo',create:'Créer la boutique',welcome:'Bienvenue ! Créez votre boutique',invoice:'Facture',cust:'Client',item:'Produit',qty:'Qté',thanks:'Merci de votre confiance',print:'Imprimer',wa:'WhatsApp',close:'Fermer',payBy:'Paiement',load:'Chargement…',cfg:'Ajoutez l’URL et la clé Supabase en haut du fichier',offline:'Hors ligne',pending:'en attente de synchro',needNet:'Cette action nécessite Internet',addExp:'Enregistrer une dépense',amount:'Montant',note:'Note (facultatif)',expTotal:'Total des dépenses',noExp:'Aucune dépense sur cette période',gross:'Marge sur ventes',expenses:'Dépenses',guest:'Essayer sans compte',guestMsg:'Mode démo : rien n’est enregistré',signin:'Créer un compte',c_elec:'Électricité',c_salary:'Salaires',c_rent:'Loyer',c_supplies:'Fournitures',c_transport:'Transport',c_other:'Autre',demoShop:'Boutique démo',or:'ou',forgot:'Mot de passe oublié ?',resetSent:'Un lien de réinitialisation a été envoyé à votre e-mail',needEmail:'Saisissez d’abord votre e-mail',newPw:'Nouveau mot de passe (6 caractères min.)',savePw:'Enregistrer le mot de passe',pwDone:'Mot de passe modifié',install:'Installer l’application',installBtn:'Installer',installAnd:'Dans le menu du navigateur ⋮, choisissez « Installer l’application » (de préférence dans Chrome).',installIos:'Dans Safari, touchez Partager puis « Sur l’écran d’accueil ».',syncFail:'échec de synchro',retry:'Réessayer',discard:'Ignorer'},
+en:{app:'Sales Book',sell:'Sell',log:'Log',rep:'Reports',exp:'Expenses',prod:'Shop',today:'Today',week:'Week',month:'Month',all:'All',sales:'Sales',profit:'Net profit',ops:'sales',margin:'Margin',pay:'Payment methods',cash:'Cash',bank:'Transfer',debt:'Credit',debtPaid:'Credit settled',transfers:'Bank transfers',unpaid:'Unpaid credit',settle:'Settled',top:'Top sellers',addP:'Add product',pname:'Product name',sp:'Selling price',cp:'Cost price (to compute profit)',add:'Add',cur:'Currency',ok:'Confirm?',cancel:'Cancel',total:'Total',payer:'Sender phone number',client:'Customer name or number',ref:'Transaction no. (optional)',confirm:'Confirm sale',noSales:'No sales today yet',noProd:'Add your products in the Shop tab',sale:'sale',cost:'cost',login:'Log in',signup:'Sign up',email:'Email',pw:'Password (min. 6 characters)',authBad:'Enter a valid email and a password of 6+ characters',checkMail:'We sent a confirmation link to your email. Confirm, then log in.',logout:'Log out',shop:'Shop details',shopName:'Shop name',logo:'Logo (optional)',rm:'Remove logo',create:'Create shop',welcome:'Welcome! Create your shop',invoice:'Invoice',cust:'Customer',item:'Item',qty:'Qty',thanks:'Thank you for your business',print:'Print',wa:'WhatsApp',close:'Close',payBy:'Payment',load:'Loading…',cfg:'Put your Supabase URL and key at the top of the file',offline:'Offline',pending:'waiting to sync',needNet:'This action needs internet',addExp:'Add expense',amount:'Amount',note:'Note (optional)',expTotal:'Total expenses',noExp:'No expenses in this period',gross:'Gross profit',expenses:'Expenses',guest:'Try without an account',guestMsg:'Demo mode: nothing is saved',signin:'Sign up',c_elec:'Electricity',c_salary:'Salaries',c_rent:'Rent',c_supplies:'Supplies',c_transport:'Transport',c_other:'Other',demoShop:'Demo shop',or:'or',forgot:'Forgot password?',resetSent:'We sent a password reset link to your email',needEmail:'Enter your email first',newPw:'New password (min. 6 characters)',savePw:'Save password',pwDone:'Password updated',install:'Install the app on your phone',installBtn:'Install',installAnd:'In the browser menu ⋮ choose “Install app” (Chrome works best).',installIos:'In Safari tap Share, then “Add to Home Screen”.',syncFail:'failed to sync',retry:'Retry',discard:'Discard'}};
+const CUR={MRU:'MRU',USD:'$',XOF:'FCFA',EUR:'€'};
+const LOC={ar:'ar-u-nu-latn',fr:'fr',en:'en'};
+const HASH=location.hash;
+const cfgOk=!SUPABASE_URL.startsWith('PASTE');
+const sb=cfgOk?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let S={shop:null,products:[],sales:[],expenses:[],guest:false,lang:'ar'};
+try{S.lang=localStorage.getItem('lang')||'ar'}catch(e){}
+if(!T[S.lang])S.lang='ar';
+let view='load',tab='sell',cart={},method='cash',period='today',confirmDel=null,inv=null,logoTmp=null,busy=false,ecat='elec';
+const t=k=>T[S.lang][k];
+const cur=()=>S.shop?S.shop.currency:'MRU';
+const money=n=>(Math.round(n*100)/100).toLocaleString(LOC[S.lang])+' '+CUR[cur()];
+const mh=n=>`<bdi class="num" dir="ltr">${money(n)}</bdi>`;
+const dayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const inPeriod=x=>period=='all'||x>=({today:dayStart(),week:dayStart()-6*864e5,month:dayStart()-29*864e5})[period];
+const mapP=r=>({id:r.id,n:r.name,p:+r.price,c:+r.cost});
+const mapS=r=>({id:r.id,t:new Date(r.created_at).getTime(),no:r.no,items:r.items,total:+r.total,cost:+r.cost,m:r.method,ph:r.phone||'',ref:r.ref||'',paid:r.paid});
+const mapE=r=>({id:r.id,cat:r.category,note:r.note||'',amt:+r.amount,t:new Date(r.created_at).getTime()});
+const safeLogo=l=>l&&String(l).startsWith('data:image/')?l:'';
+const cartItems=()=>Object.entries(cart).map(([id,q])=>{const p=S.products.find(x=>x.id==id);return{id:p.id,n:p.n,q,p:p.p,c:p.c}});
+const cartTotal=()=>cartItems().reduce((a,i)=>a+i.p*i.q,0);
+const nextNo=()=>S.sales.reduce((a,s)=>Math.max(a,s.no||0),0)+1;
+const sumBy=(l,f)=>l.reduce((a,x)=>a+f(x),0);
+function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3500)}
+function setLang(l){S.lang=l;try{localStorage.setItem('lang',l)}catch(e){}render()}
+function go(k){tab=k;go.f=true;render();scrollTo(0,0)}
+function need(){if(S.guest)return false;if(!navigator.onLine){toast(t('needNet'));return true}return false}
+function pickLogo(inp,cb){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/png'))};im.src=r.result};r.readAsDataURL(f)}
+
+/* ---------- offline cache & queue ---------- */
+const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let UID=lsGet('uid',null);
+const ck=()=>'cache:'+UID,qk=()=>'queue:'+UID;
+let queue=UID?lsGet(qk(),[]):[];
+const saveQueue=()=>{if(UID)lsSet(qk(),queue)};
+function setUid(id){
+ if(!id)return;UID=id;lsSet('uid',id);
+ const old=lsGet('queue',null);
+ if(old&&old.length&&!lsGet(qk(),null))lsSet(qk(),old);
+ try{localStorage.removeItem('queue');localStorage.removeItem('cache')}catch(e){}
+ queue=lsGet(qk(),[]);
+}
+const isNet=m=>!navigator.onLine||/fetch|network|load failed/i.test(m||'');
+function cacheSave(){if(UID)lsSet(ck(),{shop:S.shop,products:S.products,sales:S.sales.slice(0,500),expenses:S.expenses.slice(0,500)})}
+function cacheSoon(){clearTimeout(cacheSoon.h);cacheSoon.h=setTimeout(cacheSave,400)}
+function cacheLoad(){const c=UID?lsGet(ck(),null):null;if(!c||!c.shop)return false;S.shop=c.shop;S.products=c.products;S.sales=c.sales;S.expenses=c.expenses||[];S.guest=false;return true}
+function netBadge(){const n=$('#net');if(!n)return;const q=queue.filter(x=>!x.err).length,f=queue.length-q;n.className='net'+(navigator.onLine&&!f?'':' w');n.textContent=S.guest?'':(navigator.onLine?'':'· '+t('offline')+' ')+(q?'· '+q+' '+t('pending'):'')+(f?' · '+f+' '+t('syncFail'):'')}
+async function sync(){
+ if(!sb||S.guest||!navigator.onLine||sync.on)return;
+ const todo=queue.filter(q=>!q.err);if(!todo.length)return;
+ sync.on=true;
+ for(const q of todo){
+  const {error}=await sb.from('sales').upsert(q.row,{onConflict:'id',ignoreDuplicates:true});
+  if(error){if(isNet(error.message))break;q.err=error.message;saveQueue();continue}
+  queue=queue.filter(x=>x!==q);saveQueue();
+  const s=S.sales.find(x=>x.id==q.row.id);if(s)s.pending=false;
+ }
+ sync.on=false;render();
+}
+function retryQ(){queue.forEach(q=>delete q.err);saveQueue();sync();render()}
+function discardQ(){const ids=queue.filter(q=>q.err).map(q=>q.row.id);queue=queue.filter(q=>!q.err);saveQueue();S.sales=S.sales.filter(s=>!ids.includes(s.id));render()}
+async function logout(){if(queue.length)return toast(t('pending')+': '+queue.length);await sb.auth.signOut();try{localStorage.removeItem(ck());localStorage.removeItem(qk());localStorage.removeItem('uid')}catch(e){}UID=null;queue=[]}
+window.addEventListener('online',()=>{sync();render()});window.addEventListener('offline',render);
+
+/* ---------- auth, guest & boot ---------- */
+async function init(){
+ if(!cfgOk){view='cfg';render();return}
+ if(/error_description=/.test(HASH))setTimeout(()=>{toast(decodeURIComponent((HASH.match(/error_description=([^&]*)/)||[,''])[1].replace(/\+/g,' ')));history.replaceState(null,'',location.pathname)},800);
+ if(/type=recovery/.test(HASH)){view='recover';render()}
+ else if(!navigator.onLine&&cacheLoad()){view='app';render()}
+ else{let ses=null;try{ses=(await sb.auth.getSession()).data.session}catch(e){}
+ if(ses){setUid(ses.user.id);boot()}else{view='auth';render()}}
+ sb.auth.onAuthStateChange((ev,ses)=>{
+  if(ev=='SIGNED_IN'&&view=='auth'){setUid(ses&&ses.user&&ses.user.id);boot()}
+  if(ev=='SIGNED_OUT'){S.shop=null;S.products=[];S.sales=[];S.expenses=[];S.guest=false;view='auth';render()}
+ });
+}
+function startGuest(){
+ const now=Date.now(),h=36e5,PR=[['خبز / Pain',5,3],['كعك / Gâteau',15,9],['معجنات / Viennoiserie',10,6],['قهوة / Café',20,12]].map(([n,p,c])=>({id:uid(),n,p,c}));
+ const ms=['cash','cash','bank','cash','debt','bank','cash','cash'];
+ S.guest=true;S.shop={id:'demo',name:t('demoShop'),logo:null,currency:'MRU'};S.products=PR;cart={};
+ S.sales=ms.map((m,i)=>{const p=PR[i%4],q=1+i%3;return{id:uid(),t:now-i*1.5*h,no:8-i,items:[{id:p.id,n:p.n,q,p:p.p,c:p.c}],total:p.p*q,cost:p.c*q,m,ph:m=='cash'?'':'22 36 12 45',ref:'',paid:m!='debt'}});
+ S.expenses=[{id:uid(),cat:'elec',note:'',amt:60,t:now-2*h},{id:uid(),cat:'salary',note:'',amt:300,t:now-30*h}];
+ tab='sell';view='app';go.f=true;render();
+}
+function leaveGuest(){S.guest=false;S.shop=null;S.products=[];S.sales=[];S.expenses=[];cart={};view='auth';go.f=true;render()}
+async function auth(kind){
+ const email=$('#em').value.trim(),password=$('#pw').value;
+ if(!email||password.length<6)return toast(t('authBad'));
+ const r=kind=='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});
+ if(r.error)return toast(r.error.message);
+ if(kind=='up'&&!r.data.session)toast(t('checkMail'));
+}
+async function forgot(){
+ const email=(($('#em')||{}).value||'').trim();
+ if(!email)return toast(t('needEmail'));
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ toast(error?error.message:t('resetSent'));
+}
+async function setPw(){
+ const pw=$('#np').value;if(pw.length<6)return toast(t('authBad'));
+ const {error}=await sb.auth.updateUser({password:pw});
+ if(error)return toast(error.message);
+ toast(t('pwDone'));history.replaceState(null,'',location.pathname);
+ try{const r=await sb.auth.getSession();if(r.data.session)setUid(r.data.session.user.id)}catch(e){}
+ boot();
+}
+const recoverV=()=>`<div class="card" style="margin-top:20px"><div class="mark authmark">${ic('receipt',32)}</div><input id="np" type="password" dir="ltr" autocomplete="new-password" placeholder="${t('newPw')}"><button class="btn" onclick="setPw()">${t('savePw')}</button></div>`;
+async function boot(){
+ S.guest=false;view='load';render();
+ if(!navigator.onLine&&cacheLoad()){view='app';go.f=true;render();return}
+ const {data:sh,error}=await sb.from('shops').select('*').limit(1).maybeSingle();
+ if(error){if(isNet(error.message)&&cacheLoad()){view='app';render();return}toast(error.message);view='auth';render();return}
+ if(!sh){view='setup';go.f=true;render();return}
+ S.shop=sh;
+ const [p,s,e]=await Promise.all([sb.from('products').select('*').order('name'),sb.from('sales').select('*').order('created_at',{ascending:false}).limit(2000),sb.from('expenses').select('*').order('created_at',{ascending:false}).limit(2000)]);
+ if(p.error||s.error){const m=(p.error||s.error).message;if(isNet(m)&&cacheLoad()){view='app';render();return}toast(m)}
+ if(e.error&&!isNet(e.error.message))toast(e.error.message);
+ S.products=(p.data||[]).map(mapP);S.sales=(s.data||[]).map(mapS);S.expenses=(e.data||[]).map(mapE);
+ queue.forEach(q=>{if(!S.sales.find(x=>x.id==q.row.id))S.sales.unshift(Object.assign(mapS(q.row),{pending:true}))});
+ view='app';go.f=true;render();sync();
+}
+async function mkShop(){
+ if(need())return;
+ const name=$('#sn').value.trim();if(!name)return;
+ const {error}=await sb.from('shops').insert({name,logo:logoTmp,currency:$('#sc').value});
+ if(error)return toast(error.message);
+ logoTmp=null;boot();
+}
+async function upShop(patch){
+ if(need())return;
+ if(!S.guest){const {error}=await sb.from('shops').update(patch).eq('id',S.shop.id);if(error)return toast(error.message)}
+ Object.assign(S.shop,patch);render();
+}
+
+/* ---------- render ---------- */
+function render(){
+ const d=document.documentElement;d.lang=S.lang;d.dir=S.lang=='ar'?'rtl':'ltr';
+ document.title=S.shop?S.shop.name:t('app');
+ const lg=S.shop&&safeLogo(S.shop.logo);
+ $('#mk').innerHTML=lg?`<img src="${lg}">`:ic('receipt',20);
+ $('#ttl').textContent=S.shop?S.shop.name:t('app');$('#lg').value=S.lang;$('#lgi').innerHTML=ic('globe',16);
+ $('#date').textContent=new Date().toLocaleDateString(LOC[S.lang],{weekday:'long',day:'numeric',month:'long'});
+ const app=view=='app';
+ $('#gb').style.display=app&&S.guest?'flex':'none';
+ $('#gb').innerHTML=app&&S.guest?`<span>${t('guestMsg')}</span><button onclick="leaveGuest()">${t('signin')}</button>`:'';
+ $('#nav').style.display=app?'flex':'none';
+ $('#nav').innerHTML=app?[['sell','cart'],['log','list'],['rep','chart'],['exp','wallet'],['prod','store']].map(([k,i])=>`<button class="${tab==k?'on':''}" onclick="go('${k}')"><span class="pl">${ic(i,22)}</span>${t(k)}</button>`).join(''):'';
+ const anim=go.f;go.f=false;
+ $('#app').innerHTML=`<div class="${anim?'pg':''}">`+({load:()=>`<div class="empty">${t('load')}</div>`,cfg:()=>`<div class="empty">${t('cfg')}</div>`,auth:authV,recover:recoverV,setup:setupV,app:()=>({sell,log,rep,exp,prod})[tab]()})[view]()+'</div>';
+ $('#inv').innerHTML=inv?invoice():'';$('#inv').style.display=inv?'block':'none';
+ netBadge();if(view=='app'&&!S.guest)cacheSoon();
+}
+let dip=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;render()});
+window.addEventListener('appinstalled',()=>{dip=null;render()});
+async function installApp(){if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;render()}
+function installCard(){
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return '';
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ return `<div class="card" style="margin-top:12px"><div class="row" style="border:0;padding:0"><div class="ib">${ic('box',18)}</div><div class="gr"><b>${t('install')}</b><div class="sub">${dip?'':(ios?t('installIos'):t('installAnd'))}</div></div>${dip?`<button class="btn" style="margin:0;width:auto;padding:10px 18px" onclick="installApp()">${t('installBtn')}</button>`:''}</div></div>`;
+}
+function authV(){return `<div class="card" style="margin-top:20px"><div class="mark authmark">${ic('receipt',32)}</div><input id="em" type="email" dir="ltr" autocomplete="email" placeholder="${t('email')}"><input id="pw" type="password" dir="ltr" autocomplete="current-password" placeholder="${t('pw')}"><button class="btn" onclick="auth('in')">${t('login')}</button><button class="btn g" onclick="auth('up')">${t('signup')}</button><button class="btn" style="background:none;color:var(--mu);font-weight:500;margin-top:4px" onclick="forgot()">${t('forgot')}</button></div><div class="sub" style="text-align:center;margin:4px">${t('or')}</div><button class="btn g" style="margin-top:6px" onclick="startGuest()">${ic('eye',18)} ${t('guest')}</button>${installCard()}`}
+function curOpts(sel){return Object.keys(CUR).map(k=>`<option value="${k}" ${sel==k?'selected':''}>${k=='XOF'?'XOF · FCFA':k}</option>`).join('')}
+function setupV(){return `<div class="card"><b>${t('welcome')}</b><input id="sn" dir="auto" placeholder="${t('shopName')}"><select id="sc">${curOpts('MRU')}</select><div class="sub" style="margin-top:10px">${t('logo')}</div><input type="file" accept="image/*" onchange="pickLogo(this,d=>{logoTmp=d;$('#lp').src=d;$('#lp').hidden=false})"><img id="lp" class="logo" hidden><button class="btn" onclick="mkShop()">${t('create')}</button></div>`}
+const segP=()=>`<div class="seg">${['today','week','month','all'].map(k=>`<button class="${period==k?'on':''}" onclick="period='${k}';render()">${t(k)}</button>`).join('')}</div>`;
+
+function sell(){
+ const items=cartItems(),tot=cartTotal(),td=sumBy(S.sales.filter(s=>s.t>=dayStart()),s=>s.total);
+ let h=`<div class="strip"><span>${t('today')}</span><b>${mh(td)}</b></div>`;
+ h+=S.products.length?'<div class="grid">'+S.products.map(p=>`<button class="prod" onclick="add('${p.id}')">${cart[p.id]?`<i>${cart[p.id]}</i>`:''}<b>${esc(p.n)}</b><span>${mh(p.p)}</span></button>`).join('')+'</div>':`<div class="empty">${t('noProd')}</div>`;
+ if(items.length)h+=`<div class="card" style="margin-top:12px">`+items.map(i=>`<div class="row"><span class="gr">${esc(i.n)}</span><span class="act"><button class="rb" onclick="chg('${i.id}',-1)">${ic('minus',14)}</button><b style="min-width:20px;text-align:center">${i.q}</b><button class="rb" onclick="chg('${i.id}',1)">${ic('plus',14)}</button></span><b style="min-width:70px;text-align:end">${mh(i.p*i.q)}</b></div>`).join('')+
+  `<div class="row"><span>${t('total')}</span><span class="tot">${mh(tot)}</span></div>
+  <div class="seg">${['cash','bank','debt'].map(k=>`<button class="${method==k?'on':''}" onclick="method='${k}';render()">${ic(MI[k],18)}<span>${t(k)}</span></button>`).join('')}</div>
+  ${method!='cash'?`<input id="ph" dir="auto" inputmode="tel" placeholder="${method=='bank'?t('payer'):t('client')}">`:''}
+  ${method=='bank'?`<input id="ref" dir="auto" placeholder="${t('ref')}">`:''}
+  <button class="btn" onclick="done()">${t('confirm')}</button><button class="btn g" onclick="cart={};render()">${t('cancel')}</button></div>`;
+ return h;
+}
+function add(id){cart[id]=(cart[id]||0)+1;render()}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render()}
+async function done(){
+ const items=cartItems();if(!items.length||busy)return;
+ const ph=($('#ph')||{}).value||'',ref=($('#ref')||{}).value||'';
+ if(method!='cash'&&!ph.trim()){$('#ph').style.borderColor='var(--rd)';$('#ph').focus();return}
+ busy=true;
+ const row={id:uid(),shop_id:S.shop.id,no:nextNo(),items,total:cartTotal(),cost:items.reduce((a,i)=>a+i.c*i.q,0),method,phone:ph.trim(),ref:ref.trim(),paid:method!='debt',created_at:new Date().toISOString()};
+ const s=Object.assign(mapS(row),{pending:!S.guest});
+ S.sales.unshift(s);if(!S.guest){queue.push({row});saveQueue()}
+ busy=false;cart={};method='cash';inv=s;render();sync();
+}
+
+function failCard(){const f=queue.filter(q=>q.err);return f.length?`<div class="card" style="border-color:var(--rd)"><b class="neg">${f.length} ${t('syncFail')}</b><div class="sub">${esc(f[0].err)}</div><div class="act" style="margin-top:8px"><button class="btn" style="margin:0" onclick="retryQ()">${t('retry')}</button><button class="btn g" style="margin:0" onclick="discardQ()">${t('discard')}</button></div></div>`:''}
+function log(){
+ const l=S.sales.filter(s=>s.t>=dayStart());
+ if(!l.length)return failCard()+`<div class="empty">${t('noSales')}</div>`;
+ return failCard()+'<div class="card">'+l.map(s=>`<div class="row"><div class="ib ${s.m}">${ic(MI[s.m],18)}</div><div class="gr"><b>${mh(s.total)}</b> <span class="tag ${s.m}">${s.m=='debt'&&s.paid?t('debtPaid'):t(s.m)}</span>${s.pending?' '+ic('clock',14):''}<div class="sub">#${s.no} · ${new Date(s.t).toLocaleTimeString(LOC[S.lang],{hour:'2-digit',minute:'2-digit'})} · ${s.items.map(i=>esc(i.n)+'×'+i.q).join(', ')}${s.ph?' · '+esc(s.ph):''}</div></div><span class="act"><button class="sm" onclick="showInv('${s.id}')">${ic('receipt',16)}</button><button class="sm ${confirmDel==s.id?'neg':''}" onclick="del('${s.id}')">${confirmDel==s.id?t('ok'):ic('trash',16)}</button></span></div>`).join('')+'</div>';
+}
+function showInv(id){inv=S.sales.find(s=>s.id==id);render()}
+async function del(id){
+ if(S.sales.find(x=>x.id==id&&x.pending&&!S.guest))return toast(t('pending'));
+ if(need())return;
+ if(confirmDel!=id){confirmDel=id;render();return}
+ if(!S.guest){const {error}=await sb.from('sales').delete().eq('id',id);if(error){confirmDel=null;toast(error.message);render();return}}
+ confirmDel=null;S.sales=S.sales.filter(s=>s.id!=id);render();
+}
+
+function rep(){
+ const l=S.sales.filter(s=>inPeriod(s.t)),ex=S.expenses.filter(e=>inPeriod(e.t));
+ const sales=sumBy(l,s=>s.total),gross=sales-sumBy(l,s=>s.cost),expT=sumBy(ex,e=>e.amt),net=gross-expT;
+ const by=m=>sumBy(l.filter(s=>s.m==m),s=>s.total);
+ const top={};l.forEach(s=>s.items.forEach(i=>{top[i.n]=(top[i.n]||0)+i.q}));
+ const tp=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const banks=l.filter(s=>s.m=='bank'),debts=S.sales.filter(s=>s.m=='debt'&&!s.paid);
+ const dt=x=>new Date(x).toLocaleDateString(LOC[S.lang]);
+ const PM=[['cash','var(--ac)'],['bank','var(--bl)'],['debt','var(--am)']];
+ return segP()+`<div class="hero"><div class="hl">${t('sales')} · ${t(period)}</div><div class="hv">${mh(sales)}</div><div class="hb"><span>${t('margin')} <b>${sales?Math.round(net/sales*100):0}%</b></span><span>${t('profit')} <b>${mh(net)}</b></span><span><b>${l.length}</b> ${t('ops')}</span></div></div>
+ <div class="k2"><div><small>${t('gross')}</small><b class="pos">${mh(gross)}</b></div><div><small>${t('expenses')}</small><b class="neg">${mh(expT)}</b></div></div>
+ <div class="card"><b>${t('pay')}</b>${PM.map(([k,c])=>{const v=by(k),pc=sales?v/sales*100:0;return `<div class="pb"><div class="r2"><span class="pl2">${ic(MI[k],16)} ${t(k)}</span><b>${mh(v)}</b><small>${Math.round(pc)}%</small></div><div class="bar"><i style="width:${pc}%;background:${c}"></i></div></div>`}).join('')}</div>
+ ${tp.length?`<div class="card"><b>${t('top')}</b>`+tp.map(([n,q],i)=>`<div class="row"><span class="rk ${['r1','r2k','r3'][i]||''}">${i+1}</span><span class="gr">${esc(n)}</span><b>${q}</b></div>`).join('')+'</div>':''}
+ ${banks.length?`<div class="card"><b>${t('transfers')}</b>`+banks.map(s=>`<div class="row"><span class="gr" dir="auto">${esc(s.ph)}<div class="sub">${dt(s.t)}${s.ref?' · #'+esc(s.ref):''}</div></span><b>${mh(s.total)}</b></div>`).join('')+'</div>':''}
+ ${debts.length?`<div class="card"><b>${t('unpaid')}: <span class="neg">${mh(sumBy(debts,s=>s.total))}</span></b>`+debts.map(s=>`<div class="row"><span class="gr" dir="auto">${esc(s.ph)}<div class="sub">${dt(s.t)}</div></span><b>${mh(s.total)}</b><button class="sm" onclick="pay('${s.id}')">${t('settle')}</button></div>`).join('')+'</div>':''}`;
+}
+async function pay(id){
+ if(S.sales.find(x=>x.id==id&&x.pending&&!S.guest))return toast(t('pending'));
+ if(need())return;
+ if(!S.guest){const {error}=await sb.from('sales').update({paid:true}).eq('id',id);if(error)return toast(error.message)}
+ S.sales.find(x=>x.id==id).paid=true;render();
+}
+
+function exp(){
+ const ex=S.expenses.filter(e=>inPeriod(e.t)),tot=sumBy(ex,e=>e.amt);
+ const dt=x=>new Date(x).toLocaleDateString(LOC[S.lang],{day:'numeric',month:'short'});
+ const bc=CATS.map(k=>[k,sumBy(ex.filter(e=>e.cat==k),e=>e.amt)]).filter(x=>x[1]>0);
+ return segP()+`<div class="card"><div class="sub">${t('expTotal')} · ${t(period)}</div><div class="tot neg">${mh(tot)}</div>${bc.map(([k,v])=>`<div class="pb"><div class="r2"><span class="pl2">${ic(CI[k],16)} ${t('c_'+k)}</span><b>${mh(v)}</b><small>${Math.round(v/tot*100)}%</small></div><div class="bar"><i style="width:${v/tot*100}%;background:var(--rd)"></i></div></div>`).join('')}</div>
+ <div class="card"><b>${t('addExp')}</b><div class="chips">${CATS.map(k=>`<button class="chip ${ecat==k?'on':''}" onclick="pickCat(this,'${k}')">${ic(CI[k],20)}<span>${t('c_'+k)}</span></button>`).join('')}</div><input id="ea" type="number" inputmode="decimal" placeholder="${t('amount')}"><input id="en" dir="auto" placeholder="${t('note')}"><button class="btn" onclick="addExp()">${ic('plus',18)} ${t('add')}</button></div>
+ ${ex.length?'<div class="card">'+ex.map(e=>`<div class="row"><div class="ib ex">${ic(CI[e.cat]||'dots',18)}</div><div class="gr"><b>${t('c_'+e.cat)}</b><div class="sub">${dt(e.t)}${e.note?' · '+esc(e.note):''}</div></div><b class="neg">${mh(e.amt)}</b><button class="sm ${confirmDel=='e'+e.id?'neg':''}" onclick="delExp('${e.id}')">${confirmDel=='e'+e.id?t('ok'):ic('trash',16)}</button></div>`).join('')+'</div>':`<div class="empty">${t('noExp')}</div>`}`;
+}
+function pickCat(b,k){ecat=k;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))}
+async function addExp(){
+ if(need())return;
+ const amount=parseFloat($('#ea').value);if(isNaN(amount)||amount<=0)return $('#ea').focus();
+ const note=$('#en').value.trim();
+ if(S.guest){S.expenses.unshift({id:uid(),cat:ecat,note,amt:amount,t:Date.now()});render();return}
+ const {data,error}=await sb.from('expenses').insert({shop_id:S.shop.id,category:ecat,note,amount}).select().single();
+ if(error)return toast(error.message);
+ S.expenses.unshift(mapE(data));render();
+}
+async function delExp(id){
+ if(need())return;
+ const k='e'+id;if(confirmDel!=k){confirmDel=k;render();return}
+ if(!S.guest){const {error}=await sb.from('expenses').delete().eq('id',id);if(error){confirmDel=null;toast(error.message);render();return}}
+ confirmDel=null;S.expenses=S.expenses.filter(e=>e.id!=id);render();
+}
+
+function prod(){
+ const lg=safeLogo(S.shop.logo);
+ return `${installCard()}<div class="card"><b>${t('shop')}</b><input dir="auto" value="${esc(S.shop.name)}" placeholder="${t('shopName')}" onchange="upShop({name:this.value.trim()||S.shop.name})">
+ ${lg?`<img class="logo" src="${lg}"><button class="sm" onclick="upShop({logo:null})">${t('rm')}</button>`:''}
+ <div class="sub" style="margin-top:8px">${t('logo')}</div><input type="file" accept="image/*" onchange="pickLogo(this,d=>upShop({logo:d}))">
+ <div class="sub" style="margin-top:8px">${t('cur')}</div><select onchange="upShop({currency:this.value})">${curOpts(cur())}</select></div>
+ <div class="card"><b>${t('addP')}</b><input id="pn" dir="auto" placeholder="${t('pname')}"><input id="pp" type="number" inputmode="decimal" placeholder="${t('sp')}"><input id="pc" type="number" inputmode="decimal" placeholder="${t('cp')}"><button class="btn" onclick="addP()">${ic('plus',18)} ${t('add')}</button></div>
+ <div class="card">${S.products.map(p=>`<div class="row"><span class="gr">${esc(p.n)}<div class="sub">${t('sale')} ${mh(p.p)} · ${t('cost')} ${mh(p.c)}</div></span><button class="sm ${confirmDel=='p'+p.id?'neg':''}" onclick="delP('${p.id}')">${confirmDel=='p'+p.id?t('ok'):ic('trash',16)}</button></div>`).join('')}</div>
+ ${S.guest?`<button class="btn" onclick="leaveGuest()">${t('signin')}</button>`:`<button class="btn g" onclick="logout()">${ic('out',18)} ${t('logout')}</button>`}`;
+}
+async function addP(){
+ if(need())return;
+ const name=$('#pn').value.trim(),price=parseFloat($('#pp').value),cost=parseFloat($('#pc').value)||0;
+ if(!name||isNaN(price))return;
+ if(S.guest){S.products.push({id:uid(),n:name,p:price,c:cost});render();return}
+ const {data,error}=await sb.from('products').insert({shop_id:S.shop.id,name,price,cost}).select().single();
+ if(error)return toast(error.message);
+ S.products.push(mapP(data));render();
+}
+async function delP(id){
+ if(need())return;
+ const k='p'+id;if(confirmDel!=k){confirmDel=k;render();return}
+ if(!S.guest){const {error}=await sb.from('products').delete().eq('id',id);if(error){confirmDel=null;toast(error.message);render();return}}
+ confirmDel=null;S.products=S.products.filter(p=>p.id!=id);delete cart[id];render();
+}
+
+/* ---------- invoice ---------- */
+function invoice(){
+ const s=inv,sh=S.shop,lg=safeLogo(sh.logo);
+ return `<div class="sheet">${lg?`<img class="logo" src="${lg}">`:''}<h2>${esc(sh.name)}</h2>
+ <div class="sub">${t('invoice')} N° ${s.no} · ${new Date(s.t).toLocaleString(LOC[S.lang])}</div>
+ ${s.ph?`<div class="sub" dir="auto">${t('cust')}: ${esc(s.ph)}</div>`:''}
+ <table><tr><th>${t('item')}</th><th>${t('qty')}</th><th>${t('total')}</th></tr>${s.items.map(i=>`<tr><td>${esc(i.n)}</td><td>${i.q} × ${mh(i.p)}</td><td>${mh(i.p*i.q)}</td></tr>`).join('')}</table>
+ <div class="row"><b>${t('total')}</b><span class="tot">${mh(s.total)}</span></div>
+ <div class="sub">${t('payBy')}: ${s.m=='debt'&&s.paid?t('debtPaid'):t(s.m)}</div><p class="c">${t('thanks')}</p>
+ <div class="noprint"><button class="btn" onclick="window.print()">${ic('print',18)} ${t('print')}</button><button class="btn g" onclick="shareInv()">${ic('wa',18)} ${t('wa')}</button><button class="btn g" onclick="inv=null;render()">${ic('x',18)} ${t('close')}</button></div></div>`;
+}
+function shareInv(){
+ const s=inv,L=[S.shop.name,`${t('invoice')} N° ${s.no} - ${new Date(s.t).toLocaleDateString(LOC[S.lang])}`,...s.items.map(i=>`• ${i.n} ×${i.q} = ${money(i.p*i.q)}`),`${t('total')}: ${money(s.total)}`,t('thanks')];
+ window.open('https://wa.me/?text='+encodeURIComponent(L.join('\n')),'_blank');
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+init();
+</script>
+</body>
+</html>

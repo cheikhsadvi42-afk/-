@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Sales Book</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f8f64"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f8f64"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Sales Book"><meta name="application-name" content="Sales Book"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -23,6 +23,8 @@ h1{font-size:17px;margin:0;line-height:1.25;white-space:nowrap;overflow:hidden;t
 .langb{display:flex;align-items:center;gap:5px;padding:0 11px;height:34px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--mu);flex:none}
 .langb select{border:0;background:transparent;margin:0;padding:0;width:auto;font-size:13px;font-weight:600;color:var(--tx);appearance:none;-webkit-appearance:none;outline:0}
 .gbar{display:none;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px;background:var(--ac2);color:var(--ac);font-size:13px;font-weight:600}
+.gbar a{background:var(--ac);color:#fff;border-radius:99px;padding:5px 14px;font-weight:600;text-decoration:none}
+.gbar.w{background:rgba(214,69,69,.12);color:var(--rd)}.gbar.w a{background:var(--rd)}
 .gbar button{border:0;background:var(--ac);color:#fff;border-radius:99px;padding:5px 14px;font-weight:600;cursor:pointer}
 main{padding:14px;max-width:640px;margin:auto}
 .pg{animation:pg .3s ease both}@keyframes pg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -101,11 +103,12 @@ const CATS=['elec','salary','rent','supplies','transport','other'];
 const CI={elec:'bolt',salary:'users',rent:'home',supplies:'box',transport:'truck',other:'dots'};
 const MI={cash:'cash',bank:'bank',debt:'book'};
 const T={
-ar:{app:'دفتر المبيعات',sell:'بيع',log:'السجل',rep:'التقارير',exp:'المصاريف',prod:'المتجر',today:'اليوم',week:'أسبوع',month:'شهر',all:'الكل',sales:'المبيعات',profit:'صافي الربح',ops:'عملية',margin:'هامش',pay:'طرق الدفع',cash:'نقدي',bank:'تحويل',debt:'آجل',debtPaid:'آجل مسدد',transfers:'التحويلات البنكية',unpaid:'ديون غير مسددة',settle:'تم السداد',top:'الأكثر مبيعاً',addP:'إضافة منتج',pname:'اسم المنتج',sp:'سعر البيع',cp:'سعر التكلفة (لحساب الربح)',add:'إضافة',cur:'العملة',ok:'تأكيد؟',cancel:'إلغاء',total:'الإجمالي',payer:'رقم جوال المحوِّل',client:'اسم أو رقم العميل',ref:'رقم العملية (اختياري)',confirm:'تأكيد البيع',noSales:'لا توجد مبيعات اليوم بعد',noProd:'أضف منتجاتك من تبويب المتجر',sale:'بيع',cost:'تكلفة',login:'دخول',signup:'إنشاء حساب',email:'البريد الإلكتروني',pw:'كلمة المرور (6 أحرف على الأقل)',authBad:'أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف',checkMail:'أرسلنا رابط تأكيد إلى بريدك. أكّده ثم سجّل الدخول.',logout:'تسجيل الخروج',shop:'بيانات المتجر',shopName:'اسم المتجر',logo:'الشعار (اختياري)',rm:'حذف الشعار',create:'إنشاء المتجر',welcome:'أهلاً! أنشئ متجرك',invoice:'فاتورة',cust:'العميل',item:'المنتج',qty:'الكمية',thanks:'شكراً لتعاملكم معنا',print:'طباعة',wa:'واتساب',close:'إغلاق',payBy:'الدفع',load:'جارٍ التحميل…',cfg:'ضع رابط Supabase والمفتاح في أعلى الملف',offline:'بدون إنترنت',pending:'بانتظار المزامنة',needNet:'هذا الإجراء يحتاج إنترنت',addExp:'تسجيل مصروف',amount:'المبلغ',note:'ملاحظة (اختياري)',expTotal:'إجمالي المصاريف',noExp:'لا توجد مصاريف في هذه الفترة',gross:'ربح المبيعات',expenses:'المصاريف',guest:'تجربة التطبيق بدون حساب',guestMsg:'وضع التجربة: لا تُحفظ البيانات',signin:'سجّل الآن',c_elec:'كهرباء',c_salary:'رواتب العمال',c_rent:'إيجار',c_supplies:'مواد ومستلزمات',c_transport:'نقل',c_other:'أخرى',demoShop:'متجر تجريبي',or:'أو'},
-fr:{app:'Cahier de ventes',sell:'Vendre',log:'Journal',rep:'Rapports',exp:'Dépenses',prod:'Boutique',today:'Aujourd’hui',week:'Semaine',month:'Mois',all:'Tout',sales:'Ventes',profit:'Bénéfice net',ops:'opér.',margin:'Marge',pay:'Modes de paiement',cash:'Espèces',bank:'Virement',debt:'Crédit',debtPaid:'Crédit réglé',transfers:'Virements bancaires',unpaid:'Crédits impayés',settle:'Réglé',top:'Les plus vendus',addP:'Ajouter un produit',pname:'Nom du produit',sp:'Prix de vente',cp:'Prix de revient (pour le bénéfice)',add:'Ajouter',cur:'Devise',ok:'Confirmer ?',cancel:'Annuler',total:'Total',payer:'Téléphone de l’expéditeur',client:'Nom ou numéro du client',ref:'N° de l’opération (facultatif)',confirm:'Valider la vente',noSales:'Aucune vente aujourd’hui',noProd:'Ajoutez vos produits dans l’onglet Boutique',sale:'vente',cost:'revient',login:'Connexion',signup:'Créer un compte',email:'E-mail',pw:'Mot de passe (6 caractères min.)',authBad:'Entrez un e-mail valide et un mot de passe de 6 caractères',checkMail:'Un lien de confirmation a été envoyé. Confirmez puis connectez-vous.',logout:'Déconnexion',shop:'Infos de la boutique',shopName:'Nom de la boutique',logo:'Logo (facultatif)',rm:'Supprimer le logo',create:'Créer la boutique',welcome:'Bienvenue ! Créez votre boutique',invoice:'Facture',cust:'Client',item:'Produit',qty:'Qté',thanks:'Merci de votre confiance',print:'Imprimer',wa:'WhatsApp',close:'Fermer',payBy:'Paiement',load:'Chargement…',cfg:'Ajoutez l’URL et la clé Supabase en haut du fichier',offline:'Hors ligne',pending:'en attente de synchro',needNet:'Cette action nécessite Internet',addExp:'Enregistrer une dépense',amount:'Montant',note:'Note (facultatif)',expTotal:'Total des dépenses',noExp:'Aucune dépense sur cette période',gross:'Marge sur ventes',expenses:'Dépenses',guest:'Essayer sans compte',guestMsg:'Mode démo : rien n’est enregistré',signin:'Créer un compte',c_elec:'Électricité',c_salary:'Salaires',c_rent:'Loyer',c_supplies:'Fournitures',c_transport:'Transport',c_other:'Autre',demoShop:'Boutique démo',or:'ou'},
-en:{app:'Sales Book',sell:'Sell',log:'Log',rep:'Reports',exp:'Expenses',prod:'Shop',today:'Today',week:'Week',month:'Month',all:'All',sales:'Sales',profit:'Net profit',ops:'sales',margin:'Margin',pay:'Payment methods',cash:'Cash',bank:'Transfer',debt:'Credit',debtPaid:'Credit settled',transfers:'Bank transfers',unpaid:'Unpaid credit',settle:'Settled',top:'Top sellers',addP:'Add product',pname:'Product name',sp:'Selling price',cp:'Cost price (to compute profit)',add:'Add',cur:'Currency',ok:'Confirm?',cancel:'Cancel',total:'Total',payer:'Sender phone number',client:'Customer name or number',ref:'Transaction no. (optional)',confirm:'Confirm sale',noSales:'No sales today yet',noProd:'Add your products in the Shop tab',sale:'sale',cost:'cost',login:'Log in',signup:'Sign up',email:'Email',pw:'Password (min. 6 characters)',authBad:'Enter a valid email and a password of 6+ characters',checkMail:'We sent a confirmation link to your email. Confirm, then log in.',logout:'Log out',shop:'Shop details',shopName:'Shop name',logo:'Logo (optional)',rm:'Remove logo',create:'Create shop',welcome:'Welcome! Create your shop',invoice:'Invoice',cust:'Customer',item:'Item',qty:'Qty',thanks:'Thank you for your business',print:'Print',wa:'WhatsApp',close:'Close',payBy:'Payment',load:'Loading…',cfg:'Put your Supabase URL and key at the top of the file',offline:'Offline',pending:'waiting to sync',needNet:'This action needs internet',addExp:'Add expense',amount:'Amount',note:'Note (optional)',expTotal:'Total expenses',noExp:'No expenses in this period',gross:'Gross profit',expenses:'Expenses',guest:'Try without an account',guestMsg:'Demo mode: nothing is saved',signin:'Sign up',c_elec:'Electricity',c_salary:'Salaries',c_rent:'Rent',c_supplies:'Supplies',c_transport:'Transport',c_other:'Other',demoShop:'Demo shop',or:'or'}};
+ar:{app:'دفتر المبيعات',sell:'بيع',log:'السجل',rep:'التقارير',exp:'المصاريف',prod:'المتجر',today:'اليوم',week:'أسبوع',month:'شهر',all:'الكل',sales:'المبيعات',profit:'صافي الربح',ops:'عملية',margin:'هامش',pay:'طرق الدفع',cash:'نقدي',bank:'تحويل',debt:'آجل',debtPaid:'آجل مسدد',transfers:'التحويلات البنكية',unpaid:'ديون غير مسددة',settle:'تم السداد',top:'الأكثر مبيعاً',addP:'إضافة منتج',pname:'اسم المنتج',sp:'سعر البيع',cp:'سعر التكلفة (لحساب الربح)',add:'إضافة',cur:'العملة',ok:'تأكيد؟',cancel:'إلغاء',total:'الإجمالي',payer:'رقم جوال المحوِّل',client:'اسم أو رقم العميل',ref:'رقم العملية (اختياري)',confirm:'تأكيد البيع',noSales:'لا توجد مبيعات اليوم بعد',noProd:'أضف منتجاتك من تبويب المتجر',sale:'بيع',cost:'تكلفة',login:'دخول',signup:'إنشاء حساب',email:'البريد الإلكتروني',pw:'كلمة المرور (6 أحرف على الأقل)',authBad:'أدخل بريداً صحيحاً وكلمة مرور من 6 أحرف',checkMail:'أرسلنا رابط تأكيد إلى بريدك. أكّده ثم سجّل الدخول.',logout:'تسجيل الخروج',shop:'بيانات المتجر',shopName:'اسم المتجر',logo:'الشعار (اختياري)',rm:'حذف الشعار',create:'إنشاء المتجر',welcome:'أهلاً! أنشئ متجرك',invoice:'فاتورة',cust:'العميل',item:'المنتج',qty:'الكمية',thanks:'شكراً لتعاملكم معنا',print:'طباعة',wa:'واتساب',close:'إغلاق',payBy:'الدفع',load:'جارٍ التحميل…',cfg:'ضع رابط Supabase والمفتاح في أعلى الملف',offline:'بدون إنترنت',pending:'بانتظار المزامنة',needNet:'هذا الإجراء يحتاج إنترنت',addExp:'تسجيل مصروف',amount:'المبلغ',note:'ملاحظة (اختياري)',expTotal:'إجمالي المصاريف',noExp:'لا توجد مصاريف في هذه الفترة',gross:'ربح المبيعات',expenses:'المصاريف',guest:'تجربة التطبيق بدون حساب',guestMsg:'وضع التجربة: لا تُحفظ البيانات',signin:'سجّل الآن',c_elec:'كهرباء',c_salary:'رواتب العمال',c_rent:'إيجار',c_supplies:'مواد ومستلزمات',c_transport:'نقل',c_other:'أخرى',demoShop:'متجر تجريبي',or:'أو',forgot:'نسيت كلمة المرور؟',resetSent:'أرسلنا رابط استعادة كلمة المرور إلى بريدك',needEmail:'اكتب بريدك أولاً',newPw:'كلمة المرور الجديدة (6 أحرف على الأقل)',savePw:'حفظ كلمة المرور',pwDone:'تم تغيير كلمة المرور',subTrial:'تجربة مجانية',subActive:'اشتراك فعّال',subEnded:'انتهى اشتراكك',subContact:'بياناتك محفوظة. تواصل معنا عبر واتساب لتجديد الاشتراك.',subUntil:'ينتهي في',days:'يوم',renewMsg:'مرحباً، أريد تجديد اشتراك دفتر المبيعات. المتجر:',subSoon:'اشتراكك ينتهي قريباً',renew:'تجديد',install:'ثبّت التطبيق على هاتفك',installBtn:'تثبيت',installAnd:'من قائمة المتصفح ⋮ اختر «تثبيت التطبيق» (Install app) وليس «إضافة إلى الشاشة الرئيسية». يفضّل Chrome.',installIos:'في Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».',syncFail:'لم تُزامَن',retry:'إعادة المحاولة',discard:'تجاهل'},
+fr:{app:'Cahier de ventes',sell:'Vendre',log:'Journal',rep:'Rapports',exp:'Dépenses',prod:'Boutique',today:'Aujourd’hui',week:'Semaine',month:'Mois',all:'Tout',sales:'Ventes',profit:'Bénéfice net',ops:'opér.',margin:'Marge',pay:'Modes de paiement',cash:'Espèces',bank:'Virement',debt:'Crédit',debtPaid:'Crédit réglé',transfers:'Virements bancaires',unpaid:'Crédits impayés',settle:'Réglé',top:'Les plus vendus',addP:'Ajouter un produit',pname:'Nom du produit',sp:'Prix de vente',cp:'Prix de revient (pour le bénéfice)',add:'Ajouter',cur:'Devise',ok:'Confirmer ?',cancel:'Annuler',total:'Total',payer:'Téléphone de l’expéditeur',client:'Nom ou numéro du client',ref:'N° de l’opération (facultatif)',confirm:'Valider la vente',noSales:'Aucune vente aujourd’hui',noProd:'Ajoutez vos produits dans l’onglet Boutique',sale:'vente',cost:'revient',login:'Connexion',signup:'Créer un compte',email:'E-mail',pw:'Mot de passe (6 caractères min.)',authBad:'Entrez un e-mail valide et un mot de passe de 6 caractères',checkMail:'Un lien de confirmation a été envoyé. Confirmez puis connectez-vous.',logout:'Déconnexion',shop:'Infos de la boutique',shopName:'Nom de la boutique',logo:'Logo (facultatif)',rm:'Supprimer le logo',create:'Créer la boutique',welcome:'Bienvenue ! Créez votre boutique',invoice:'Facture',cust:'Client',item:'Produit',qty:'Qté',thanks:'Merci de votre confiance',print:'Imprimer',wa:'WhatsApp',close:'Fermer',payBy:'Paiement',load:'Chargement…',cfg:'Ajoutez l’URL et la clé Supabase en haut du fichier',offline:'Hors ligne',pending:'en attente de synchro',needNet:'Cette action nécessite Internet',addExp:'Enregistrer une dépense',amount:'Montant',note:'Note (facultatif)',expTotal:'Total des dépenses',noExp:'Aucune dépense sur cette période',gross:'Marge sur ventes',expenses:'Dépenses',guest:'Essayer sans compte',guestMsg:'Mode démo : rien n’est enregistré',signin:'Créer un compte',c_elec:'Électricité',c_salary:'Salaires',c_rent:'Loyer',c_supplies:'Fournitures',c_transport:'Transport',c_other:'Autre',demoShop:'Boutique démo',or:'ou',forgot:'Mot de passe oublié ?',resetSent:'Un lien de réinitialisation a été envoyé à votre e-mail',needEmail:'Saisissez d’abord votre e-mail',newPw:'Nouveau mot de passe (6 caractères min.)',savePw:'Enregistrer le mot de passe',pwDone:'Mot de passe modifié',subTrial:'Essai gratuit',subActive:'Abonnement actif',subEnded:'Votre abonnement est terminé',subContact:'Vos données sont conservées. Contactez-nous sur WhatsApp pour renouveler.',subUntil:'Fin le',days:'j',renewMsg:'Bonjour, je souhaite renouveler mon abonnement Cahier de ventes. Boutique :',subSoon:'Votre abonnement se termine bientôt',renew:'Renouveler',install:'Installer l’application',installBtn:'Installer',installAnd:'Dans le menu du navigateur ⋮, choisissez « Installer l’application » (de préférence dans Chrome).',installIos:'Dans Safari, touchez Partager puis « Sur l’écran d’accueil ».',syncFail:'échec de synchro',retry:'Réessayer',discard:'Ignorer'},
+en:{app:'Sales Book',sell:'Sell',log:'Log',rep:'Reports',exp:'Expenses',prod:'Shop',today:'Today',week:'Week',month:'Month',all:'All',sales:'Sales',profit:'Net profit',ops:'sales',margin:'Margin',pay:'Payment methods',cash:'Cash',bank:'Transfer',debt:'Credit',debtPaid:'Credit settled',transfers:'Bank transfers',unpaid:'Unpaid credit',settle:'Settled',top:'Top sellers',addP:'Add product',pname:'Product name',sp:'Selling price',cp:'Cost price (to compute profit)',add:'Add',cur:'Currency',ok:'Confirm?',cancel:'Cancel',total:'Total',payer:'Sender phone number',client:'Customer name or number',ref:'Transaction no. (optional)',confirm:'Confirm sale',noSales:'No sales today yet',noProd:'Add your products in the Shop tab',sale:'sale',cost:'cost',login:'Log in',signup:'Sign up',email:'Email',pw:'Password (min. 6 characters)',authBad:'Enter a valid email and a password of 6+ characters',checkMail:'We sent a confirmation link to your email. Confirm, then log in.',logout:'Log out',shop:'Shop details',shopName:'Shop name',logo:'Logo (optional)',rm:'Remove logo',create:'Create shop',welcome:'Welcome! Create your shop',invoice:'Invoice',cust:'Customer',item:'Item',qty:'Qty',thanks:'Thank you for your business',print:'Print',wa:'WhatsApp',close:'Close',payBy:'Payment',load:'Loading…',cfg:'Put your Supabase URL and key at the top of the file',offline:'Offline',pending:'waiting to sync',needNet:'This action needs internet',addExp:'Add expense',amount:'Amount',note:'Note (optional)',expTotal:'Total expenses',noExp:'No expenses in this period',gross:'Gross profit',expenses:'Expenses',guest:'Try without an account',guestMsg:'Demo mode: nothing is saved',signin:'Sign up',c_elec:'Electricity',c_salary:'Salaries',c_rent:'Rent',c_supplies:'Supplies',c_transport:'Transport',c_other:'Other',demoShop:'Demo shop',or:'or',forgot:'Forgot password?',resetSent:'We sent a password reset link to your email',needEmail:'Enter your email first',newPw:'New password (min. 6 characters)',savePw:'Save password',pwDone:'Password updated',subTrial:'Free trial',subActive:'Active subscription',subEnded:'Your subscription has ended',subContact:'Your data is safe. Contact us on WhatsApp to renew.',subUntil:'Ends',days:'days',renewMsg:'Hello, I want to renew my Sales Book subscription. Shop:',subSoon:'Your subscription ends soon',renew:'Renew',install:'Install the app on your phone',installBtn:'Install',installAnd:'In the browser menu ⋮ choose “Install app” (Chrome works best).',installIos:'In Safari tap Share, then “Add to Home Screen”.',syncFail:'failed to sync',retry:'Retry',discard:'Discard'}};
 const CUR={MRU:'MRU',USD:'$',XOF:'FCFA',EUR:'€'};
 const LOC={ar:'ar-u-nu-latn',fr:'fr',en:'en'};
+const HASH=location.hash;
 const cfgOk=!SUPABASE_URL.startsWith('PASTE');
 const sb=cfgOk?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 let S={shop:null,products:[],sales:[],expenses:[],guest:false,lang:'ar'};
@@ -129,38 +132,55 @@ const sumBy=(l,f)=>l.reduce((a,x)=>a+f(x),0);
 function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',3500)}
 function setLang(l){S.lang=l;try{localStorage.setItem('lang',l)}catch(e){}render()}
 function go(k){tab=k;go.f=true;render();scrollTo(0,0)}
-function need(){if(S.guest)return false;if(!navigator.onLine){toast(t('needNet'));return true}return false}
+function need(){if(S.guest)return false;if(!navigator.onLine){toast(t('needNet'));return true}if(isExpired()){toast(t('subEnded'));return true}return false}
 function pickLogo(inp,cb){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/png'))};im.src=r.result};r.readAsDataURL(f)}
 
 /* ---------- offline cache & queue ---------- */
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let queue=lsGet('queue',[]);
+let UID=lsGet('uid',null);
+const ck=()=>'cache:'+UID,qk=()=>'queue:'+UID;
+let queue=UID?lsGet(qk(),[]):[];
+const saveQueue=()=>{if(UID)lsSet(qk(),queue)};
+function setUid(id){
+ if(!id)return;UID=id;lsSet('uid',id);
+ const old=lsGet('queue',null);
+ if(old&&old.length&&!lsGet(qk(),null))lsSet(qk(),old);
+ try{localStorage.removeItem('queue');localStorage.removeItem('cache')}catch(e){}
+ queue=lsGet(qk(),[]);
+}
 const isNet=m=>!navigator.onLine||/fetch|network|load failed/i.test(m||'');
-function cacheSave(){lsSet('cache',{shop:S.shop,products:S.products,sales:S.sales.slice(0,500),expenses:S.expenses.slice(0,500)})}
-function cacheLoad(){const c=lsGet('cache',null);if(!c||!c.shop)return false;S.shop=c.shop;S.products=c.products;S.sales=c.sales;S.expenses=c.expenses||[];S.guest=false;return true}
-function netBadge(){const n=$('#net');if(!n)return;const q=queue.length;n.className='net'+(navigator.onLine?'':' w');n.textContent=S.guest?'':(navigator.onLine?'':'· '+t('offline')+' ')+(q?'· '+q+' '+t('pending'):'')}
+function cacheSave(){if(UID)lsSet(ck(),{shop:S.shop,products:S.products,sales:S.sales.slice(0,500),expenses:S.expenses.slice(0,500)})}
+function cacheSoon(){clearTimeout(cacheSoon.h);cacheSoon.h=setTimeout(cacheSave,400)}
+function cacheLoad(){const c=UID?lsGet(ck(),null):null;if(!c||!c.shop)return false;S.shop=c.shop;S.products=c.products;S.sales=c.sales;S.expenses=c.expenses||[];S.guest=false;return true}
+function netBadge(){const n=$('#net');if(!n)return;const q=queue.filter(x=>!x.err).length,f=queue.length-q;n.className='net'+(navigator.onLine&&!f?'':' w');n.textContent=S.guest?'':(navigator.onLine?'':'· '+t('offline')+' ')+(q?'· '+q+' '+t('pending'):'')+(f?' · '+f+' '+t('syncFail'):'')}
 async function sync(){
- if(!sb||S.guest||!queue.length||!navigator.onLine||sync.on)return;sync.on=true;
- while(queue.length){
-  const {error}=await sb.from('sales').upsert(queue[0].row);
-  if(error){if(!isNet(error.message))toast(error.message);break}
-  const id=queue[0].row.id;queue.shift();lsSet('queue',queue);
-  const s=S.sales.find(x=>x.id==id);if(s)s.pending=false;
+ if(!sb||S.guest||!navigator.onLine||sync.on)return;
+ const todo=queue.filter(q=>!q.err);if(!todo.length)return;
+ sync.on=true;
+ for(const q of todo){
+  const {error}=await sb.from('sales').upsert(q.row,{onConflict:'id',ignoreDuplicates:true});
+  if(error){if(isNet(error.message))break;q.err=error.message;saveQueue();continue}
+  queue=queue.filter(x=>x!==q);saveQueue();
+  const s=S.sales.find(x=>x.id==q.row.id);if(s)s.pending=false;
  }
  sync.on=false;render();
 }
-async function logout(){if(queue.length)return toast(t('pending')+': '+queue.length);await sb.auth.signOut();lsSet('cache',null)}
+function retryQ(){queue.forEach(q=>delete q.err);saveQueue();sync();render()}
+function discardQ(){const ids=queue.filter(q=>q.err).map(q=>q.row.id);queue=queue.filter(q=>!q.err);saveQueue();S.sales=S.sales.filter(s=>!ids.includes(s.id));render()}
+async function logout(){if(queue.length)return toast(t('pending')+': '+queue.length);await sb.auth.signOut();try{localStorage.removeItem(ck());localStorage.removeItem(qk());localStorage.removeItem('uid')}catch(e){}UID=null;queue=[]}
 window.addEventListener('online',()=>{sync();render()});window.addEventListener('offline',render);
 
 /* ---------- auth, guest & boot ---------- */
 async function init(){
  if(!cfgOk){view='cfg';render();return}
- if(!navigator.onLine&&cacheLoad()){view='app';render()}
+ if(/error_description=/.test(HASH))setTimeout(()=>{toast(decodeURIComponent((HASH.match(/error_description=([^&]*)/)||[,''])[1].replace(/\+/g,' ')));history.replaceState(null,'',location.pathname)},800);
+ if(/type=recovery/.test(HASH)){view='recover';render()}
+ else if(!navigator.onLine&&cacheLoad()){view='app';render()}
  else{let ses=null;try{ses=(await sb.auth.getSession()).data.session}catch(e){}
- if(ses)boot();else{view='auth';render()}}
- sb.auth.onAuthStateChange((ev)=>{
-  if(ev=='SIGNED_IN'&&view=='auth')boot();
+ if(ses){setUid(ses.user.id);boot()}else{view='auth';render()}}
+ sb.auth.onAuthStateChange((ev,ses)=>{
+  if(ev=='SIGNED_IN'&&view=='auth'){setUid(ses&&ses.user&&ses.user.id);boot()}
   if(ev=='SIGNED_OUT'){S.shop=null;S.products=[];S.sales=[];S.expenses=[];S.guest=false;view='auth';render()}
  });
 }
@@ -180,6 +200,21 @@ async function auth(kind){
  if(r.error)return toast(r.error.message);
  if(kind=='up'&&!r.data.session)toast(t('checkMail'));
 }
+async function forgot(){
+ const email=(($('#em')||{}).value||'').trim();
+ if(!email)return toast(t('needEmail'));
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ toast(error?error.message:t('resetSent'));
+}
+async function setPw(){
+ const pw=$('#np').value;if(pw.length<6)return toast(t('authBad'));
+ const {error}=await sb.auth.updateUser({password:pw});
+ if(error)return toast(error.message);
+ toast(t('pwDone'));history.replaceState(null,'',location.pathname);
+ try{const r=await sb.auth.getSession();if(r.data.session)setUid(r.data.session.user.id)}catch(e){}
+ boot();
+}
+const recoverV=()=>`<div class="card" style="margin-top:20px"><div class="mark authmark">${ic('receipt',32)}</div><input id="np" type="password" dir="ltr" autocomplete="new-password" placeholder="${t('newPw')}"><button class="btn" onclick="setPw()">${t('savePw')}</button></div>`;
 async function boot(){
  S.guest=false;view='load';render();
  if(!navigator.onLine&&cacheLoad()){view='app';go.f=true;render();return}
@@ -195,14 +230,14 @@ async function boot(){
  view='app';go.f=true;render();sync();
 }
 async function mkShop(){
- if(need())return;
+ if(!navigator.onLine)return toast(t('needNet'));
  const name=$('#sn').value.trim();if(!name)return;
  const {error}=await sb.from('shops').insert({name,logo:logoTmp,currency:$('#sc').value});
  if(error)return toast(error.message);
  logoTmp=null;boot();
 }
 async function upShop(patch){
- if(need())return;
+ if(!S.guest&&!navigator.onLine)return toast(t('needNet'));
  if(!S.guest){const {error}=await sb.from('shops').update(patch).eq('id',S.shop.id);if(error)return toast(error.message)}
  Object.assign(S.shop,patch);render();
 }
@@ -216,21 +251,53 @@ function render(){
  $('#ttl').textContent=S.shop?S.shop.name:t('app');$('#lg').value=S.lang;$('#lgi').innerHTML=ic('globe',16);
  $('#date').textContent=new Date().toLocaleDateString(LOC[S.lang],{weekday:'long',day:'numeric',month:'long'});
  const app=view=='app';
- $('#gb').style.display=app&&S.guest?'flex':'none';
- $('#gb').innerHTML=app&&S.guest?`<span>${t('guestMsg')}</span><button onclick="leaveGuest()">${t('signin')}</button>`:'';
+ const tb=app?topBar():['',0];
+ $('#gb').className='gbar'+(tb[1]?' w':'');$('#gb').style.display=tb[0]?'flex':'none';$('#gb').innerHTML=tb[0];
  $('#nav').style.display=app?'flex':'none';
  $('#nav').innerHTML=app?[['sell','cart'],['log','list'],['rep','chart'],['exp','wallet'],['prod','store']].map(([k,i])=>`<button class="${tab==k?'on':''}" onclick="go('${k}')"><span class="pl">${ic(i,22)}</span>${t(k)}</button>`).join(''):'';
  const anim=go.f;go.f=false;
- $('#app').innerHTML=`<div class="${anim?'pg':''}">`+({load:()=>`<div class="empty">${t('load')}</div>`,cfg:()=>`<div class="empty">${t('cfg')}</div>`,auth:authV,setup:setupV,app:()=>({sell,log,rep,exp,prod})[tab]()})[view]()+'</div>';
+ $('#app').innerHTML=`<div class="${anim?'pg':''}">`+({load:()=>`<div class="empty">${t('load')}</div>`,cfg:()=>`<div class="empty">${t('cfg')}</div>`,auth:authV,recover:recoverV,setup:setupV,app:()=>({sell,log,rep,exp,prod})[tab]()})[view]()+'</div>';
  $('#inv').innerHTML=inv?invoice():'';$('#inv').style.display=inv?'block':'none';
- netBadge();if(view=='app'&&!S.guest)cacheSave();
+ netBadge();if(view=='app'&&!S.guest)cacheSoon();
 }
-function authV(){return `<div class="card" style="margin-top:20px"><div class="mark authmark">${ic('receipt',32)}</div><input id="em" type="email" dir="ltr" autocomplete="email" placeholder="${t('email')}"><input id="pw" type="password" dir="ltr" autocomplete="current-password" placeholder="${t('pw')}"><button class="btn" onclick="auth('in')">${t('login')}</button><button class="btn g" onclick="auth('up')">${t('signup')}</button></div><div class="sub" style="text-align:center;margin:4px">${t('or')}</div><button class="btn g" style="margin-top:6px" onclick="startGuest()">${ic('eye',18)} ${t('guest')}</button>`}
+const VER='5-sub';
+const SUPPORT=['22249286729','22222420503'];
+function subState(){
+ const sh=S.shop,tr=new Date(sh.trial_ends_at).getTime(),pd=sh.paid_until?new Date(sh.paid_until).getTime():0;
+ const end=Math.max(tr,pd),ms=end-Date.now();
+ return{expired:ms<=0,days:Math.max(0,Math.ceil(ms/864e5)),end,paid:pd>tr&&pd>Date.now()};
+}
+const isExpired=()=>!S.guest&&!!S.shop&&!!S.shop.trial_ends_at&&subState().expired;
+function subCard(){
+ if(S.guest||!S.shop||!S.shop.trial_ends_at)return '';
+ const st=subState(),end=new Date(st.end).toLocaleDateString(LOC[S.lang],{day:'numeric',month:'long',year:'numeric'});
+ const msg=encodeURIComponent(t('renewMsg')+' '+S.shop.name);
+ const btn=n=>`<a class="btn g" style="text-decoration:none;margin:0;flex:1" href="https://wa.me/${n}?text=${msg}" target="_blank" rel="noopener">${ic('wa',18)} <bdi dir="ltr">+${n.slice(0,3)} ${n.slice(3)}</bdi></a>`;
+ return `<div class="card" ${st.expired?'style="border-color:var(--rd)"':''}><div class="row" style="border:0;padding:0"><div class="ib ${st.expired?'ex':''}">${ic('clock',18)}</div><div class="gr"><b>${st.expired?t('subEnded'):(st.paid?t('subActive'):t('subTrial'))}</b><div class="sub">${st.expired?t('subContact'):t('subUntil')+' '+end+' · '+st.days+' '+t('days')}</div></div></div><div class="act" style="margin-top:10px">${SUPPORT.map(btn).join('')}</div></div>`;
+}
+function topBar(){
+ if(S.guest)return [`<span>${t('guestMsg')}</span><button onclick="leaveGuest()">${t('signin')}</button>`,0];
+ if(!S.shop||!S.shop.trial_ends_at)return ['',0];
+ const st=subState();if(!st.expired&&st.days>5)return ['',0];
+ const wa=`https://wa.me/${SUPPORT[0]}?text=${encodeURIComponent(t('renewMsg')+' '+S.shop.name)}`;
+ return [`<span>${st.expired?t('subEnded'):t('subSoon')+' · '+st.days+' '+t('days')}</span><a href="${wa}" target="_blank" rel="noopener">${t('renew')}</a>`,1];
+}
+let dip=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;render()});
+window.addEventListener('appinstalled',()=>{dip=null;render()});
+async function installApp(){if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;render()}
+function installCard(){
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)return '';
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ return `<div class="card" style="margin-top:12px"><div class="row" style="border:0;padding:0"><div class="ib">${ic('box',18)}</div><div class="gr"><b>${t('install')}</b><div class="sub">${dip?'':(ios?t('installIos'):t('installAnd'))}</div></div>${dip?`<button class="btn" style="margin:0;width:auto;padding:10px 18px" onclick="installApp()">${t('installBtn')}</button>`:''}</div></div>`;
+}
+function authV(){return `<div class="card" style="margin-top:20px"><div class="mark authmark">${ic('receipt',32)}</div><input id="em" type="email" dir="ltr" autocomplete="email" placeholder="${t('email')}"><input id="pw" type="password" dir="ltr" autocomplete="current-password" placeholder="${t('pw')}"><button class="btn" onclick="auth('in')">${t('login')}</button><button class="btn g" onclick="auth('up')">${t('signup')}</button><button class="btn" style="background:none;color:var(--mu);font-weight:500;margin-top:4px" onclick="forgot()">${t('forgot')}</button></div><div class="sub" style="text-align:center;margin:4px">${t('or')}</div><button class="btn g" style="margin-top:6px" onclick="startGuest()">${ic('eye',18)} ${t('guest')}</button>${installCard()}`}
 function curOpts(sel){return Object.keys(CUR).map(k=>`<option value="${k}" ${sel==k?'selected':''}>${k=='XOF'?'XOF · FCFA':k}</option>`).join('')}
 function setupV(){return `<div class="card"><b>${t('welcome')}</b><input id="sn" dir="auto" placeholder="${t('shopName')}"><select id="sc">${curOpts('MRU')}</select><div class="sub" style="margin-top:10px">${t('logo')}</div><input type="file" accept="image/*" onchange="pickLogo(this,d=>{logoTmp=d;$('#lp').src=d;$('#lp').hidden=false})"><img id="lp" class="logo" hidden><button class="btn" onclick="mkShop()">${t('create')}</button></div>`}
 const segP=()=>`<div class="seg">${['today','week','month','all'].map(k=>`<button class="${period==k?'on':''}" onclick="period='${k}';render()">${t(k)}</button>`).join('')}</div>`;
 
 function sell(){
+ if(isExpired())return subCard();
  const items=cartItems(),tot=cartTotal(),td=sumBy(S.sales.filter(s=>s.t>=dayStart()),s=>s.total);
  let h=`<div class="strip"><span>${t('today')}</span><b>${mh(td)}</b></div>`;
  h+=S.products.length?'<div class="grid">'+S.products.map(p=>`<button class="prod" onclick="add('${p.id}')">${cart[p.id]?`<i>${cart[p.id]}</i>`:''}<b>${esc(p.n)}</b><span>${mh(p.p)}</span></button>`).join('')+'</div>':`<div class="empty">${t('noProd')}</div>`;
@@ -246,19 +313,21 @@ function add(id){cart[id]=(cart[id]||0)+1;render()}
 function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render()}
 async function done(){
  const items=cartItems();if(!items.length||busy)return;
+ if(isExpired()){toast(t('subEnded'));return}
  const ph=($('#ph')||{}).value||'',ref=($('#ref')||{}).value||'';
  if(method!='cash'&&!ph.trim()){$('#ph').style.borderColor='var(--rd)';$('#ph').focus();return}
  busy=true;
  const row={id:uid(),shop_id:S.shop.id,no:nextNo(),items,total:cartTotal(),cost:items.reduce((a,i)=>a+i.c*i.q,0),method,phone:ph.trim(),ref:ref.trim(),paid:method!='debt',created_at:new Date().toISOString()};
  const s=Object.assign(mapS(row),{pending:!S.guest});
- S.sales.unshift(s);if(!S.guest){queue.push({row});lsSet('queue',queue)}
+ S.sales.unshift(s);if(!S.guest){queue.push({row});saveQueue()}
  busy=false;cart={};method='cash';inv=s;render();sync();
 }
 
+function failCard(){const f=queue.filter(q=>q.err);return f.length?`<div class="card" style="border-color:var(--rd)"><b class="neg">${f.length} ${t('syncFail')}</b><div class="sub">${esc(f[0].err)}</div><div class="act" style="margin-top:8px"><button class="btn" style="margin:0" onclick="retryQ()">${t('retry')}</button><button class="btn g" style="margin:0" onclick="discardQ()">${t('discard')}</button></div></div>`:''}
 function log(){
  const l=S.sales.filter(s=>s.t>=dayStart());
- if(!l.length)return `<div class="empty">${t('noSales')}</div>`;
- return '<div class="card">'+l.map(s=>`<div class="row"><div class="ib ${s.m}">${ic(MI[s.m],18)}</div><div class="gr"><b>${mh(s.total)}</b> <span class="tag ${s.m}">${s.m=='debt'&&s.paid?t('debtPaid'):t(s.m)}</span>${s.pending?' '+ic('clock',14):''}<div class="sub">#${s.no} · ${new Date(s.t).toLocaleTimeString(LOC[S.lang],{hour:'2-digit',minute:'2-digit'})} · ${s.items.map(i=>esc(i.n)+'×'+i.q).join(', ')}${s.ph?' · '+esc(s.ph):''}</div></div><span class="act"><button class="sm" onclick="showInv('${s.id}')">${ic('receipt',16)}</button><button class="sm ${confirmDel==s.id?'neg':''}" onclick="del('${s.id}')">${confirmDel==s.id?t('ok'):ic('trash',16)}</button></span></div>`).join('')+'</div>';
+ if(!l.length)return failCard()+`<div class="empty">${t('noSales')}</div>`;
+ return failCard()+'<div class="card">'+l.map(s=>`<div class="row"><div class="ib ${s.m}">${ic(MI[s.m],18)}</div><div class="gr"><b>${mh(s.total)}</b> <span class="tag ${s.m}">${s.m=='debt'&&s.paid?t('debtPaid'):t(s.m)}</span>${s.pending?' '+ic('clock',14):''}<div class="sub">#${s.no} · ${new Date(s.t).toLocaleTimeString(LOC[S.lang],{hour:'2-digit',minute:'2-digit'})} · ${s.items.map(i=>esc(i.n)+'×'+i.q).join(', ')}${s.ph?' · '+esc(s.ph):''}</div></div><span class="act"><button class="sm" onclick="showInv('${s.id}')">${ic('receipt',16)}</button><button class="sm ${confirmDel==s.id?'neg':''}" onclick="del('${s.id}')">${confirmDel==s.id?t('ok'):ic('trash',16)}</button></span></div>`).join('')+'</div>';
 }
 function showInv(id){inv=S.sales.find(s=>s.id==id);render()}
 async function del(id){
@@ -296,7 +365,7 @@ function exp(){
  const ex=S.expenses.filter(e=>inPeriod(e.t)),tot=sumBy(ex,e=>e.amt);
  const dt=x=>new Date(x).toLocaleDateString(LOC[S.lang],{day:'numeric',month:'short'});
  const bc=CATS.map(k=>[k,sumBy(ex.filter(e=>e.cat==k),e=>e.amt)]).filter(x=>x[1]>0);
- return segP()+`<div class="card"><div class="sub">${t('expTotal')} · ${t(period)}</div><div class="tot neg">${mh(tot)}</div>${bc.map(([k,v])=>`<div class="pb"><div class="r2"><span class="pl2">${ic(CI[k],16)} ${t('c_'+k)}</span><b>${mh(v)}</b><small>${Math.round(v/tot*100)}%</small></div><div class="bar"><i style="width:${v/tot*100}%;background:var(--rd)"></i></div></div>`).join('')}</div>
+ return (isExpired()?subCard():'')+segP()+`<div class="card"><div class="sub">${t('expTotal')} · ${t(period)}</div><div class="tot neg">${mh(tot)}</div>${bc.map(([k,v])=>`<div class="pb"><div class="r2"><span class="pl2">${ic(CI[k],16)} ${t('c_'+k)}</span><b>${mh(v)}</b><small>${Math.round(v/tot*100)}%</small></div><div class="bar"><i style="width:${v/tot*100}%;background:var(--rd)"></i></div></div>`).join('')}</div>
  <div class="card"><b>${t('addExp')}</b><div class="chips">${CATS.map(k=>`<button class="chip ${ecat==k?'on':''}" onclick="pickCat(this,'${k}')">${ic(CI[k],20)}<span>${t('c_'+k)}</span></button>`).join('')}</div><input id="ea" type="number" inputmode="decimal" placeholder="${t('amount')}"><input id="en" dir="auto" placeholder="${t('note')}"><button class="btn" onclick="addExp()">${ic('plus',18)} ${t('add')}</button></div>
  ${ex.length?'<div class="card">'+ex.map(e=>`<div class="row"><div class="ib ex">${ic(CI[e.cat]||'dots',18)}</div><div class="gr"><b>${t('c_'+e.cat)}</b><div class="sub">${dt(e.t)}${e.note?' · '+esc(e.note):''}</div></div><b class="neg">${mh(e.amt)}</b><button class="sm ${confirmDel=='e'+e.id?'neg':''}" onclick="delExp('${e.id}')">${confirmDel=='e'+e.id?t('ok'):ic('trash',16)}</button></div>`).join('')+'</div>':`<div class="empty">${t('noExp')}</div>`}`;
 }
@@ -319,13 +388,14 @@ async function delExp(id){
 
 function prod(){
  const lg=safeLogo(S.shop.logo);
- return `<div class="card"><b>${t('shop')}</b><input dir="auto" value="${esc(S.shop.name)}" placeholder="${t('shopName')}" onchange="upShop({name:this.value.trim()||S.shop.name})">
+ return `${subCard()}${installCard()}<div class="card"><b>${t('shop')}</b><input dir="auto" value="${esc(S.shop.name)}" placeholder="${t('shopName')}" onchange="upShop({name:this.value.trim()||S.shop.name})">
  ${lg?`<img class="logo" src="${lg}"><button class="sm" onclick="upShop({logo:null})">${t('rm')}</button>`:''}
  <div class="sub" style="margin-top:8px">${t('logo')}</div><input type="file" accept="image/*" onchange="pickLogo(this,d=>upShop({logo:d}))">
  <div class="sub" style="margin-top:8px">${t('cur')}</div><select onchange="upShop({currency:this.value})">${curOpts(cur())}</select></div>
  <div class="card"><b>${t('addP')}</b><input id="pn" dir="auto" placeholder="${t('pname')}"><input id="pp" type="number" inputmode="decimal" placeholder="${t('sp')}"><input id="pc" type="number" inputmode="decimal" placeholder="${t('cp')}"><button class="btn" onclick="addP()">${ic('plus',18)} ${t('add')}</button></div>
  <div class="card">${S.products.map(p=>`<div class="row"><span class="gr">${esc(p.n)}<div class="sub">${t('sale')} ${mh(p.p)} · ${t('cost')} ${mh(p.c)}</div></span><button class="sm ${confirmDel=='p'+p.id?'neg':''}" onclick="delP('${p.id}')">${confirmDel=='p'+p.id?t('ok'):ic('trash',16)}</button></div>`).join('')}</div>
- ${S.guest?`<button class="btn" onclick="leaveGuest()">${t('signin')}</button>`:`<button class="btn g" onclick="logout()">${ic('out',18)} ${t('logout')}</button>`}`;
+ ${S.guest?`<button class="btn" onclick="leaveGuest()">${t('signin')}</button>`:`<button class="btn g" onclick="logout()">${ic('out',18)} ${t('logout')}</button>`}
+ <div class="sub" style="text-align:center;margin:16px 0 4px">v${VER} · ${S.guest?'demo':(S.shop.trial_ends_at?'sub ok':'sub data missing')}</div>`;
 }
 async function addP(){
  if(need())return;

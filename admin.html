@@ -38,17 +38,17 @@ const mru=n=>`<span class="num">${Number(n).toLocaleString('en')} MRU</span>`;
 const ST={pending:'قيد المراجعة',approved:'مقبول',rejected:'مرفوض',needs_info:'مطلوب معلومات'};
 const TG={pending:'w',approved:'',rejected:'x',needs_info:'w'};
 const SS={active:['نشط',''],trial:['تجربة','w'],expired:['منتهي','x'],suspended:['موقوف','x']};
-const ERR={'forbidden':'غير مصرّح لك','amount mismatch':'المبلغ لا يطابق سعر الباقة. ارفض الطلب أو اطلب معلومات','already processed':'تمت معالجة الطلب مسبقاً','reason required':'اكتب السبب','not found':'العنصر غير موجود'};
+const ERR={'user not found':'لا يوجد حساب بهذا البريد. اطلب منه إنشاء حساب في التطبيق أولاً','last owner':'لا يمكن حذف أو تخفيض المالك الأخير','remove yourself':'لا يمكنك حذف نفسك','forbidden':'غير مصرّح لك','amount mismatch':'المبلغ لا يطابق سعر الباقة. ارفض الطلب أو اطلب معلومات','already processed':'تمت معالجة الطلب مسبقاً','reason required':'اكتب السبب','not found':'العنصر غير موجود'};
 const em=e=>{const m=e.message||'';const k=Object.keys(ERR).find(k=>m.includes(k));return k?ERR[k]:m};
 function toast(m){const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',4000)}
-let A={view:'load',tab:'ov',filter:'pending',q:'',stats:null,reqs:[],shops:[],methods:[],plans:[],log:[],act:null,busy:false};
+let A={view:'load',tab:'ov',role:null,admins:[],filter:'pending',q:'',stats:null,reqs:[],shops:[],methods:[],plans:[],log:[],act:null,busy:false};
 async function call(fn,args){const r=await sb.rpc(fn,args||{});if(r.error){toast(em(r.error));return{error:r.error}}return{data:r.data}}
 
 async function init(){
  const {data}=await sb.auth.getSession();
  if(!data.session){A.view='login';render();return}
  const r=await sb.rpc('is_admin');
- if(r.data===true){A.view='admin';await load()}else{A.view='denied';render()}
+ if(r.data===true){const rr=await sb.rpc('my_admin_role');A.role=rr.data;A.view='admin';await load()}else{A.view='denied';render()}
 }
 async function login(){
  const email=$('#em').value.trim(),password=$('#pw').value;
@@ -59,15 +59,15 @@ async function logout(){await sb.auth.signOut();A.view='login';render()}
 async function load(){
  const [s,r,sh,pm,pl,lg]=await Promise.all([sb.rpc('admin_stats'),sb.rpc('admin_requests',{p_status:A.filter=='all'?null:A.filter}),sb.rpc('admin_shops',{q:A.q||null}),sb.from('payment_methods').select('*').order('sort'),sb.from('plans').select('*').order('price'),sb.rpc('admin_logs')]);
  const bad=[s,r,sh,pm,pl,lg].find(x=>x.error);if(bad)toast(em(bad.error));
- A.stats=s.data;A.reqs=r.data||[];A.shops=sh.data||[];A.methods=pm.data||[];A.plans=pl.data||[];A.log=lg.data||[];render();
+ A.stats=s.data;A.reqs=r.data||[];A.shops=sh.data||[];A.methods=pm.data||[];A.plans=pl.data||[];A.log=lg.data||[];if(A.role=='owner'){const ad=await sb.rpc('admin_list');A.admins=ad.data||[]}render();
 }
 function render(){
  $('#lo').style.display=A.view=='login'?'none':'inline-block';
  if(A.view=='load')return $('#app').innerHTML='<div class="empty">جارٍ التحميل…</div>';
  if(A.view=='login')return $('#app').innerHTML=`<div class="card" style="margin-top:30px"><b>دخول الإدارة</b><input id="em" type="email" dir="ltr" placeholder="البريد الإلكتروني"><input id="pw" type="password" dir="ltr" placeholder="كلمة المرور"><div class="acts"><button class="btn" onclick="login()">دخول</button></div></div>`;
  if(A.view=='denied')return $('#app').innerHTML='<div class="card empty">هذا الحساب لا يملك صلاحية الإدارة.</div>';
- const tabs=[['ov','نظرة عامة'],['rq','الطلبات'],['sh','المتاجر'],['st','الإعدادات'],['lg','السجل']];
- $('#app').innerHTML=`<div class="tabs">${tabs.map(([k,l])=>`<button class="${A.tab==k?'on':''}" onclick="A.tab='${k}';render()">${l}${k=='rq'&&A.stats&&A.stats.pending?' ('+A.stats.pending+')':''}</button>`).join('')}</div>`+({ov,rq,sh,st,lg})[A.tab]();
+ const tabs=[['ov','نظرة عامة'],['rq','الطلبات'],['sh','المتاجر'],['st','الإعدادات'],['lg','السجل']].concat(A.role=='owner'?[['ad','المشرفون']]:[]);
+ $('#app').innerHTML=`<div class="tabs">${tabs.map(([k,l])=>`<button class="${A.tab==k?'on':''}" onclick="A.tab='${k}';render()">${l}${k=='rq'&&A.stats&&A.stats.pending?' ('+A.stats.pending+')':''}</button>`).join('')}</div>`+({ov,rq,sh,st,lg,ad})[A.tab]();
 }
 function ov(){
  const s=A.stats||{};
@@ -80,6 +80,7 @@ function actForm(kind,id){
  else if(kind=='reject'||kind=='info'||kind=='suspend')f=`<textarea id="tx" rows="2" placeholder="${kind=='info'?'ما المعلومات المطلوبة؟':'السبب'}"></textarea><div class="acts"><button class="btn ${kind=='info'?'a':'r'}" onclick="doAct('${kind}','${id}')">تأكيد</button>${cancel}</div>`;
  else if(kind=='activate')f=`<select id="pl"><option value="starter">Starter</option><option value="pro">Pro</option></select><input id="dy" type="number" value="30" min="1" max="3650" placeholder="عدد الأيام"><div class="acts"><button class="btn" onclick="doAct('activate','${id}')">تفعيل / تمديد</button>${cancel}</div>`;
  else if(kind=='trial')f=`<input id="dy" type="number" value="7" min="1" max="365" placeholder="عدد الأيام"><div class="acts"><button class="btn" onclick="doAct('trial','${id}')">تمديد التجربة</button>${cancel}</div>`;
+ else if(kind=='rmadmin')f=`<div class="acts"><button class="btn r" onclick="doAct('rmadmin','${id}')">تأكيد حذف المشرف</button>${cancel}</div>`;
  else if(kind=='unsuspend')f=`<div class="acts"><button class="btn" onclick="doAct('unsuspend','${id}')">تأكيد إعادة التفعيل</button>${cancel}</div>`;
  return `<div style="margin-top:8px;border-top:1px solid var(--bd);padding-top:6px">${f}</div>`;
 }
@@ -92,6 +93,7 @@ async function doAct(kind,id){
  else if(kind=='activate')r=await call('admin_activate',{p_shop:id,p_plan:$('#pl').value,p_days:parseInt($('#dy').value)});
  else if(kind=='trial')r=await call('admin_extend_trial',{p_shop:id,p_days:parseInt($('#dy').value)});
  else if(kind=='suspend')r=await call('admin_set_suspended',{p_shop:id,p_flag:true,p_reason:$('#tx').value});
+ else if(kind=='rmadmin')r=await call('admin_remove',{p_user:id});
  else if(kind=='unsuspend')r=await call('admin_set_suspended',{p_shop:id,p_flag:false,p_reason:''});
  A.busy=false;
  if(r&&!r.error){toast('تم');A.act=null;await load()}
@@ -126,6 +128,15 @@ function st(){
 }
 function lg(){
  return A.log.length?`<div class="card">${A.log.map(l=>`<div class="kv" style="display:block"><b>${esc(l.action)}</b> <span class="sub num">${fd(l.created_at)}</span><div class="sub num">${esc(l.admin_email||'')}</div><div class="sub num" style="word-break:break-all">${esc(JSON.stringify(l.details||{}))}</div></div>`).join('')}</div>`:'<div class="empty">لا توجد عمليات بعد</div>';
+}
+function ad(){
+ return `<div class="card"><b>إضافة مشرف</b><div class="sub">يجب أن يكون لصاحبه حساب في التطبيق أولاً.</div><input id="ae" type="email" dir="ltr" placeholder="بريد المشرف"><select id="ar"><option value="admin">مشرف</option><option value="owner">مالك (يدير المشرفين)</option></select><div class="acts"><button class="btn" onclick="addAdmin()">إضافة</button></div></div>
+ <div class="card"><b>المشرفون</b>${A.admins.map(a=>`<div class="row"><div><span class="num">${esc(a.email)}</span><div class="sub">${a.role=='owner'?'مالك':'مشرف'} · ${fdd(a.created_at)}</div></div>${a.me?'<span class="tag">أنت</span>':`<button class="btn r" ${go('rmadmin',a.user_id)}>حذف</button>`}</div>${A.act&&A.act.id==a.user_id?actForm('rmadmin',a.user_id):''}`).join('')}</div>`;
+}
+async function addAdmin(){
+ const e=$('#ae').value.trim().toLowerCase();if(!e)return;
+ const r=await call('admin_add',{p_email:e,p_role:$('#ar').value});
+ if(!r.error){toast('تم');load()}
 }
 init();
 </script></body></html>

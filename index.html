@@ -266,7 +266,7 @@ function render(){
  $('#inv').innerHTML=inv?invoice():'';$('#inv').style.display=inv?'block':'none';
  netBadge();if(view=='app'&&!S.guest)cacheSoon();
 }
-const VER='7-pay';
+const VER='7c-pay';
 const SUPPORT=['22249286729','22222420503'];
 function subState(){
  const sh=S.shop,now=Date.now()+(S.skew||0);
@@ -318,10 +318,10 @@ async function submitPay(){
  PAY.busy=true;render();
  const path=`${S.shop.id}/${uid()}.jpg`;
  const up=await sb.storage.from('payment-proofs').upload(path,PAY.img,{contentType:'image/jpeg'});
- if(up.error){PAY.busy=false;render();return toast(up.error.message)}
+ if(up.error){PAY.busy=false;render();return toast('[upload] '+up.error.message)}
  const {error}=await sb.from('payment_requests').insert({shop_id:S.shop.id,plan:PAY.plan,months:PAY.months,amount:price*PAY.months,wallet_name:PAY.wallet,sender_phone:sp,sender_name:PAY.sn.trim()||null,transaction_id:PAY.tx.trim()||null,proof_image_path:path});
  PAY.busy=false;
- if(error){render();return toast(/pr_tx_unique/.test(error.message)?t('dupTx'):/too many/.test(error.message)?t('tooMany'):error.message)}
+ if(error){render();return toast(/pr_tx_unique/.test(error.message)?t('dupTx'):/too many/.test(error.message)?t('tooMany'):'[request] '+error.message)}
  PAY.sp=PAY.sn=PAY.tx='';PAY.img=null;PAY.wallet=null;toast(t('reqSent'));await loadPay();
 }
 function payV(){
@@ -343,7 +343,7 @@ function payV(){
  <input dir="ltr" placeholder="${t('txId')}" value="${esc(PAY.tx)}" oninput="PAY.tx=this.value">
  <label class="btn g" style="margin-top:10px">${ic('plus',18)} ${PAY.img?t('imgOk'):t('chooseImg')}<input type="file" accept="image/*" hidden onchange="pickProof(this)"></label>
  <button class="btn" ${PAY.busy?'disabled':''} onclick="submitPay()">${PAY.busy?t('load'):t('submitPay')}</button><div class="sub" style="margin-top:8px">${t('notePay')}</div></div>`:''}
- <div class="card"><b>${t('myReqs')}</b>${PAY.reqs.length?PAY.reqs.map(r=>`<div class="row"><div class="gr"><b>${r.plan=='pro'?'Pro':'Starter'} · ${r.months} ${t('mo')}</b> <span class="tag ${TG[r.status]||''}">${t('st_'+r.status)}</span><div class="sub">${mru(r.amount)} · ${esc(r.wallet_name)} · ${new Date(r.created_at).toLocaleDateString(LOC[S.lang])}</div>${r.status=='rejected'&&r.rejection_reason?`<div class="sub neg">${t('reason')}: ${esc(r.rejection_reason)}</div>`:''}${r.status=='needs_info'&&r.admin_note?`<div class="sub">${esc(r.admin_note)}</div>`:''}</div></div>`).join(''):`<div class="empty">${t('noReqs')}</div>`}</div>`;
+ <div class="card"><b>${t('myReqs')}</b>${PAY.reqs.length?PAY.reqs.map(r=>`<div class="row"><div class="gr"><b>${r.plan=='pro'?'Pro':'Starter'} · ${r.months} ${t('mo')}</b> <span class="tag ${TG[r.status]||''}">${t('st_'+r.status)}</span><div class="sub">${mru(r.amount)} · <bdi>${esc(r.wallet_name)}</bdi> · <bdi dir="ltr">${new Date(r.created_at).toLocaleDateString(LOC[S.lang])}</bdi></div>${r.status=='rejected'&&r.rejection_reason?`<div class="sub neg">${t('reason')}: ${esc(r.rejection_reason)}</div>`:''}${r.status=='needs_info'&&r.admin_note?`<div class="sub">${esc(r.admin_note)}</div>`:''}</div></div>`).join(''):`<div class="empty">${t('noReqs')}</div>`}</div>`;
 }
 let dip=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;render()});
